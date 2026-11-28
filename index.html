@@ -26,6 +26,7 @@
     <button data-t="vocabulario"><span class="k">語</span>Vocabulario</button>
     <button data-t="gramatica"><span class="k">文</span>Gramática</button>
     <button data-t="verbos"><span class="k">動</span>Verbos</button>
+    <button data-t="adjetivos"><span class="k">形</span>Adjetivos</button>
     <button data-t="kanji"><span class="k">漢</span>Kanji</button>
     <button data-t="referencia"><span class="k">参</span>Referencia</button>
     <button data-t="ejercicios"><span class="k">練</span>Ejercicios</button>
@@ -95,7 +96,7 @@
   <!-- ========== Verbos ========== -->
   <section class="panel" id="p-verbos">
     <h2>Verbos y conjugación</h2>
-    <p class="lead">Todos los verbos del libro con sus formas: ます, diccionario, て, た y ない, la partícula que rige cada uno (en rojo si no es el を de siempre) y un ejemplo. Debajo, plegadas, las reglas de conjugación, el esquema de usos y los adjetivos.</p>
+    <p class="lead">Todos los verbos del libro con sus formas: ます, diccionario, て, た y ない, la partícula que rige cada uno (en rojo si no es el を de siempre) y un ejemplo. Debajo, plegadas, las reglas de conjugación y el esquema de usos.</p>
     <div class="toolbar">
       <input type="search" id="vbSearch" placeholder="Buscar verbo： のむ・飲む・nonde・beber…" aria-label="Buscar verbo">
       <div class="chips" id="vbGroups">
@@ -175,7 +176,15 @@
       </div>
     </details>
 
-    <details class="lesson-block">
+
+  </section>
+
+  <section class="panel" id="p-adjetivos">
+    <h2>Adjetivos</h2><p class="lead">Lista orientativa N5, relaciones de significado y conjugaciones.</p>
+    <div class="toolbar"><div class="seg" id="adjViews"><button type="button" data-view="listado" class="on">Listado</button><button type="button" data-view="sinonimos">Sinónimos</button><button type="button" data-view="antonimos">Antónimos</button><button type="button" data-view="conjugaciones">Conjugaciones</button></div></div>
+    <div id="adjFilters"><div class="toolbar"><input type="search" id="adjSearch" placeholder="Buscar kanji, kana, romaji o español…" aria-label="Buscar adjetivos"><select id="adjCategory" aria-label="Categoría"></select><span class="count" id="adjCount"></span></div><div class="toolbar"><div class="chips" id="adjTypes"><button data-type="all" class="on">Todos</button><button data-type="i">い</button><button data-type="na">な</button></div></div></div>
+    <div class="tablewrap" id="adjTableWrap"><table id="adjTable"><thead></thead><tbody></tbody></table></div>
+    <div id="adjConjugation" hidden>    <details class="lesson-block" open>
       <summary><span class="lnum jp">形</span><span class="ltitle">Adjetivos: conjugación</span></summary>
       <div class="lesson-body">
       <div class="tablewrap" style="box-shadow:none;border:none">
@@ -189,9 +198,8 @@
         </table>
       </div>
       </div>
-    </details>
+    </details><p class="muted">Forma て: 高くて / 静かで / よくて. Forma adverbial: 高く / 静かに / よく. Antes de un nombre: 高い山 / 静かな町.</p></div>
   </section>
-
   <!-- ========== Kanji ========== -->
   <section class="panel" id="p-kanji">
     <h2>Kanji</h2>
@@ -238,6 +246,7 @@
         <label class="qcheck"><input type="checkbox" class="qtipo" value="vocabulario" checked> Vocabulario</label>
         <label class="qcheck"><input type="checkbox" class="qtipo" value="kanji" checked> Kanji</label>
         <label class="qcheck"><input type="checkbox" class="qtipo" value="verbos" checked> Verbos</label>
+        <label class="qcheck"><input type="checkbox" class="qtipo" value="adjetivos"> Adjetivos</label>
         <label class="qcheck"><input type="checkbox" class="qtipo" value="gramatica"> Gramática</label>
       </div>
       <div class="qrow">
@@ -252,6 +261,7 @@
           <option value="es-ja">Veo español, respondo japonés</option>
         </select>
       </div>
+      <div class="qrow"><span class="qlabel">Adjetivos</span><select id="quizAdjMode" aria-label="Modo de adjetivos"><option value="mixto">Mixto</option><option value="traduccion">Traducción</option><option value="sinonimos">Sinónimos y afines</option><option value="antonimos">Antónimos</option><option value="conjugaciones">Conjugaciones</option></select></div>
       <div class="qrow">
         <span class="qlabel">Preguntas</span>
         <select id="quizN"><option>5</option><option selected>10</option><option>20</option></select>
@@ -292,6 +302,7 @@
 <script defer src="data/verbs.js"></script>
 <script defer src="data/kanji.js"></script>
 <script defer src="data/reference.js"></script>
+<script defer src="data/adjectives.js"></script>
 <script defer src="data/drills.js"></script>
 <script defer src="data/examenes.js"></script>
 <script defer src="data/kana.js"></script>
@@ -302,6 +313,7 @@
 <script defer src="scripts/sections/vocab.js"></script>
 <script defer src="scripts/sections/grammar.js"></script>
 <script defer src="scripts/sections/verbs.js"></script>
+<script defer src="scripts/sections/adjectives.js"></script>
 <script defer src="scripts/sections/kanji.js"></script>
 <script defer src="scripts/sections/reference.js"></script>
 <script defer src="scripts/sections/drills.js"></script>
