@@ -39,6 +39,7 @@
       if (w.kana.includes("〜")) continue;          // sufijos y partículas no se dicen solos
       items.push({ ja: limpiaEntrada(w.kana), es: soloEs(w.es) });
     }
+    for (const w of s.adjetivos) items.push({ ja: w.kana.split(" / ")[0], es: soloEs(w.es) });
     // Un kanji suelto no se puede leer en voz alta sin ambigüedad: se lee su lectura
     for (const k of s.kanji) {
       const lect = soloLectura(k.kun || k.on);
