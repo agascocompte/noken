@@ -12,6 +12,7 @@
         ["vocabulario", "語", "Vocabulario", d.vocab.length + " palabras", "todas las lecciones del Minna, con buscador"],
         ["gramatica", "文", "Gramática", d.grammar.reduce((a, l) => a + l.puntos.length, 0) + " puntos", "por lección o por tema"],
         ["verbos", "動", "Verbos", d.verbs.length + " verbos", "conjugaciones y partícula que rige cada uno"],
+        ["adjetivos", "形", "Adjetivos", d.adjectives.length + " adjetivos", "listado, sinónimos, antónimos y conjugaciones"],
         ["kanji", "漢", "Kanji", d.kanji.length + " kanji", "lecturas y palabras de ejemplo"],
         ["referencia", "参", "Referencia", (d.reference.length + 2) + " chuletas", "kana, partículas, contadores, fechas…"],
         ["ejercicios", "練", "Ejercicios", d.drills.length + " resueltos", "preguntas tipo examen con explicación"],
