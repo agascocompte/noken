@@ -101,8 +101,35 @@
     return { q: rubyEsc(d.pregunta), opciones: shuffle([d.respuesta, ...distr]), correcta: d.respuesta, nota: d.explicacion };
   }
 
-  const GEN = { vocabulario: qVocab, kanji: qKanji, verbos: qVerbo, gramatica: qGramatica };
+  function qAdjetivo(origen, todo, dir) {
+    const mode = $("#quizAdjMode").value;
+    const label = w => w.kanji + "（" + w.kana + "）";
+    const modes = mode === "mixto" ? (dir === "azar" ? shuffle(["traduccion","sinonimos","antonimos","conjugaciones"]) : ["traduccion"]) : [mode];
+    for (const m of modes) {
+      if (m === "traduccion") return qVocab(origen, todo, dir);
+      if (m === "conjugaciones") {
+        const w = sample(origen.filter(x => !["一生懸命","真っ直ぐ","色々"].includes(x.kanji)),1)[0];
+        if (!w) continue;
+        const k = w.kana.split(" / ")[0], stem = w.kanji === "良い" ? "よ" : k.slice(0,-1);
+        const forms = w.tipo === "i" ? [[stem+"くない",stem+"かった",stem+"くて"],["くない","かった","くて"]] : [[k+"じゃない",k+"だった",k+"で"],["じゃない","だった","で"]];
+        const i = Math.floor(Math.random()*3), correct = forms[0][i];
+        const wrong = w.tipo === "i" ? [k+"じゃない",k+"だった",k+"で"] : [k+"くない",k+"かった",k+"くて"];
+        return {q: "¿Cuál es la forma "+["negativa informal","pasada afirmativa informal","て"][i]+" de 「"+esc(label(w))+"」?", correcta:correct, opciones:shuffle([correct,...sample([...new Set([...forms[0],...wrong])].filter(x=>x!==correct),3)])};
+      }
+      const rel = N5.data.adjectiveRelations[m], by = new Map(todo.map(w=>[w.kanji,w])), ids = new Set(origen.map(w=>w.kanji));
+      const eligible = rel.flatMap(([a,b,n])=>[[a,b,n],[b,a,n]]).filter(([a])=>ids.has(a));
+      if (!eligible.length) continue;
+      const [a,b,n] = sample(eligible,1)[0], w=by.get(a), target=by.get(b);
+      const related = new Set(rel.flatMap(([x,y])=>x===a?[y]:y===a?[x]:[]));
+      const distract = sample(todo.filter(x=>x.kanji!==a&&!related.has(x.kanji)&&x.kana!==target.kana),3).map(label);
+      return {q:"¿Qué adjetivo tiene un significado "+(m==="antonimos"?"opuesto":"similar")+" a 「"+esc(label(w))+"」?"+(m==="antonimos"&&n?" ("+esc(n)+")":""),correcta:label(target),opciones:shuffle([label(target),...distract]),nota:n||""};
+    }
+    return null;
+  }
+
+  const GEN = { adjetivos:qAdjetivo, vocabulario: qVocab, kanji: qKanji, verbos: qVerbo, gramatica: qGramatica };
   const TODO = {
+    adjetivos: N5.data.adjectives,
     vocabulario: N5.data.vocab, kanji: N5.data.kanji,
     verbos: N5.data.verbs, gramatica: N5.data.drills
   };
@@ -192,6 +219,7 @@
           if (o.dataset.v === p.correcta) o.classList.add("correct");
           else if (o === b) o.classList.add("wrong");
         }
+        if (p.nota) { const note=document.createElement("p"); note.className="muted"; note.textContent=p.nota; $("#quizNext").before(note); }
         $("#quizNext").hidden = false;
         $("#quizNext").focus();
       });

@@ -32,6 +32,7 @@
     return {
       vocab:  tope(rankea(N5.data.vocab, q, w => [w.kana, w.kanji], w => w.es)),
       verbos: tope(rankea(N5.data.verbs, q, v => [v.kana, v.kanji, v.masu, v.te, v.ta, v.nai], v => v.es)),
+      adjetivos: tope(rankea(N5.data.adjectives, q, w => [w.kana, w.kanji], w => w.es)),
       kanji:  tope(rankea(N5.data.kanji, q, k => [k.kanji, k.on, k.kun], k => k.significado)),
       gramatica: tope(gramatica.sort((a, b) => b.pts - a.pts).map(x => x.item))
     };
@@ -53,6 +54,7 @@
       `<button class="gitem" data-go="#/vocabulario?q=${qs}"><span class="gja">${esc(w.kana)}${w.kanji ? " " + esc(w.kanji) : ""}</span><span class="ges">${esc(w.es)} · ${N5.fuenteDe(w)?.nombre || "L" + w.leccion}</span></button>`).join(""));
     if (r.verbos.length) grupos.push(`<div class="ggroup">Verbos</div>` + r.verbos.map(v =>
       `<button class="gitem" data-go="#/verbos?q=${qs}"><span class="gja">${esc(v.kana)}${v.kanji ? " " + esc(v.kanji) : ""}</span><span class="ges">${esc(v.es)}</span></button>`).join(""));
+    if (r.adjetivos.length) grupos.push(`<div class="ggroup">Adjetivos</div>` + r.adjetivos.map(w => `<button class="gitem" data-go="#/adjetivos?q=${qs}"><span class="gja">${esc(w.kana)} ${esc(w.kanji)}</span><span class="ges">${esc(w.es)}</span></button>`).join(""));
     if (r.kanji.length) grupos.push(`<div class="ggroup">Kanji</div>` + r.kanji.map(k =>
       `<button class="gitem" data-go="#/kanji?q=${qs}"><span class="gja">${k.kanji}</span><span class="ges">${esc(k.significado)}</span></button>`).join(""));
     if (r.gramatica.length) grupos.push(`<div class="ggroup">Gramática</div>` + r.gramatica.map(g =>

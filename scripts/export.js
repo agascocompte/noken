@@ -16,6 +16,7 @@
   const guarda = () => localStorage.setItem(CLAVE, JSON.stringify([...sel]));
 
   N5.selId = {
+    adjetivo: w => "a|" + w.kanji,
     vocab: w => "v|" + w.kana + "|" + w.kanji,
     verbo: v => "b|" + v.kana + "|" + v.kanji,
     kanji: k => "k|" + k.kanji
@@ -44,6 +45,7 @@
       out.push([v.es, romaji(v.masu), v.masu, "", N5.masuKanji(v)]);
     for (const k of N5.data.kanji) if (sel.has(N5.selId.kanji(k)))
       out.push([k.significado, romaji(k.kun || k.on), k.kun, k.on, k.kanji]);
+    for (const w of N5.data.adjectives) if (sel.has(N5.selId.adjetivo(w))) out.push([w.es, w.romaji, w.kana, "", w.kanji]);
     return out;
   }
 
@@ -62,6 +64,7 @@
     }
     for (const v of N5.data.verbs) indice.set(claveDe([v.masu, "", N5.masuKanji(v)]), N5.selId.verbo(v));
     for (const k of N5.data.kanji) indice.set(claveDe([k.kun, k.on, k.kanji]), N5.selId.kanji(k));
+    for (const w of N5.data.adjectives) indice.set(claveDe([w.kana, "", w.kanji]), N5.selId.adjetivo(w));
     return indice;
   }
 
@@ -159,6 +162,7 @@
 
   // Lo marcado, ya resuelto a datos (lo usa el test para preguntar solo de eso).
   N5.seleccion = () => ({
+    adjetivos: N5.data.adjectives.filter(w => sel.has(N5.selId.adjetivo(w))),
     vocabulario: N5.data.vocab.filter(w => sel.has(N5.selId.vocab(w))),
     verbos: N5.data.verbs.filter(v => sel.has(N5.selId.verbo(v))),
     kanji: N5.data.kanji.filter(k => sel.has(N5.selId.kanji(k)))
@@ -167,7 +171,7 @@
   // renombra en data/, su id queda huérfano y el contador mentiría.
   N5.selTotal = () => {
     const s = N5.seleccion();
-    return s.vocabulario.length + s.verbos.length + s.kanji.length;
+    return s.vocabulario.length + s.verbos.length + s.kanji.length + s.adjetivos.length;
   };
 
   // Marca lo que la sección activa está mostrando: las secciones solo pintan
