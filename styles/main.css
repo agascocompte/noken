@@ -251,7 +251,7 @@ td.num{color:var(--ink2); font-variant-numeric:tabular-nums; text-align:right}
 .refcard h3{margin:0 0 8px; font-family:var(--font-jp); font-size:1.15rem}
 .refcard h3 .k{color:var(--beni); margin-right:8px}
 .refcard h4{font-size:.78rem; text-transform:uppercase; letter-spacing:.07em; color:var(--ink2); font-weight:600}
-.refgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; align-items:start}
+.refgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); gap:18px; align-items:start}
 
 .kanatable{table-layout:fixed}
 .kanacell{text-align:center; padding:5px 4px !important}
@@ -300,23 +300,6 @@ td.num{color:var(--ink2); font-variant-numeric:tabular-nums; text-align:right}
 .quiz-review{margin-top:14px; border-top:1px dashed var(--line); padding-top:12px}
 .quiz-review .item{margin:0 0 10px; font-size:.92rem; line-height:1.9}
 .quiz-review .item .ok{color:var(--ok); font-weight:600}
-
-/* ---------- portada ---------- */
-.home-hero{padding:22px 0 8px}
-.home-hero .big{
-  font-family:var(--font-jp); font-size:clamp(1.8rem,5vw,2.8rem);
-  line-height:1.25; margin:0 0 10px; text-wrap:balance;
-}
-.home-hero .big .r{color:var(--beni)}
-.quickgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; margin:22px 0 8px}
-.qcard{
-  display:block; background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-  box-shadow:var(--shadow); padding:14px 18px; text-decoration:none; color:var(--ink);
-}
-.qcard .qk{font-family:var(--font-jp); color:var(--beni); font-size:1.3rem; margin-right:8px}
-.qcard .qt{font-weight:600}
-.qcard .qd{display:block; font-size:.82rem; color:var(--ink2); margin-top:3px}
-.qcard .qn{float:right; font-variant-numeric:tabular-nums; color:var(--accent); font-weight:700}
 
 .home-notes li{margin:6px 0}
 h3.hsub{font-family:var(--font-jp); font-size:1.1rem; margin:26px 0 8px}
@@ -581,3 +564,176 @@ body.no-furigana #p-examenes rt{visibility:visible}
 /* historial: botones para seguir con los bloques que quedan de un examen */
 .exseguir{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
 .exseguir .btn{font-size:.8rem; padding:4px 10px}
+
+
+/* Navegación */
+.wordmark{display:flex;align-items:center;gap:8px;color:var(--ink);font:bold 26px Georgia,serif;text-decoration:none}
+.wordmark span{background:#b74030;color:white;padding:5px 6px;border-radius:6px;font: bold 21px/1.1 var(--font-jp)}
+.wordmark small{font:700 13px var(--font-ui);color:var(--beni)}
+.brand-row{padding-block:14px 9px}
+.hbtn,#menuToggle{min-height:36px}
+#menuToggle{display:none;border:0;background:none;color:var(--ink);cursor:pointer;font-size:21px}
+nav.tabs button{padding-inline:11px}
+.brand-row,nav.tabs,main{max-width:1180px}
+.lesson-block{scroll-margin-top:125px}
+.quiz-config select,.home-hero,.qrow{min-width:0;max-width:100%}
+#p-referencia{overflow-wrap:anywhere}
+#p-referencia .tablewrap{max-width:100%}
+
+/* Inicio */
+.cover{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;
+  background:linear-gradient(110deg,var(--card),var(--chip));border:1px solid var(--line)}
+.landscape{position:absolute;height:auto;width:590px;right:0;bottom:0;max-width:58%;z-index:-1;mask-image:linear-gradient(to right,transparent,#000 24%)}
+.copy{padding:30px 36px}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--beni)}
+.copy h1{font:500 clamp(26px,3vw,38px)/1.3 var(--font-jp);margin:12px 0}
+.copy h1 span{color:var(--beni)}
+.copy p{margin:0 0 20px;max-width:50%;font-size:15px}
+.resume{display:inline-flex;align-items:center;gap:22px;border-radius:7px;background:#a73627;
+  color:white;text-decoration:none;font-weight:600;font-size:14px;padding:11px 18px}
+.resume:after,.qcard:after{content:"→";font:20px/1 Georgia}
+.resume:hover{filter:brightness(1.15)}
+.home-hero h2{font:bold 24px Georgia,serif;margin:26px 0 14px;display:flex;align-items:center;gap:18px}
+.gridtitle:after{content:"";height:1px;flex:1;background:var(--line)}
+.quickgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.qcard{background:var(--card);display:flex;align-items:center;gap:15px;text-decoration:none;
+ color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:17px 20px;box-shadow:var(--shadow)}
+.qcard:after{margin-left:auto;color:var(--ink2)}
+.qcard:hover{border-color:var(--accent)}
+.qcard small{display:block;color:var(--ink2);font-size:13px}
+.qk{display:grid;place-items:center;flex:none;width:46px;height:46px;
+ font:26px var(--font-jp);color:var(--beni);background:var(--beni-soft);border-radius:50%}
+#practice .qk{background:var(--accent-soft);color:var(--accent)}
+.home-notes{margin-top:24px;color:var(--ink2);font-size:14px}
+.home-notes summary{cursor:pointer;font-weight:600}
+@media(max-width:1080px){
+  #menuToggle{display:block}
+  nav.tabs{display:none;position:absolute;inset:100% 0 auto;background:var(--card);box-shadow:var(--shadow-lg);padding:10px;max-height:70dvh;overflow:auto}
+  nav.tabs.open{display:grid;grid-template-columns:repeat(2,1fr)}
+  nav.tabs button{text-align:left;min-height:44px}
+  .brand-sub{display:none}
+  .brand-row{gap:8px;padding:9px 14px}
+  .qcard{padding:13px;gap:10px}
+  .qcard:after{display:none}
+  .landscape{height:auto}
+  .copy{padding:26px}
+}
+@media(max-width:760px){
+  .brand-row{padding:6px 12px 9px;gap:6px}
+  .wordmark{font-size:21px;gap:5px;margin-right:auto}
+  .wordmark span{font-size:16px}
+  .gsearch{order:5;flex:1 1 55%;max-width:none;min-width:0}
+  .gsearch input{font-size:16px}
+  .hbtn{padding-inline:7px}
+  #selBtn{order:6}
+  .slash{display:none}
+  main{padding:16px 14px 72px}
+  .copy{padding:21px 20px 105px}
+  .copy h1{font-size:clamp(19px,5.4vw,27px);margin:9px 0}
+  .copy p{font-size:14px;max-width:none;margin-bottom:14px}
+  .landscape{max-width:100%;width:330px;mask-image:linear-gradient(to right,transparent,#000 22%)}
+  .resume{font-size:13px;padding:10px 14px;gap:14px}
+  .quickgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .qcard{display:block;padding:13px;font-size:15px}
+  .qk{width:34px;height:34px;font-size:20px;margin-bottom:6px}
+  .qcard small{font-size:12px}
+  #practice{grid-template-columns:1fr}
+  #practice .qcard{display:flex}
+  #practice .qk{margin:0}
+  #practice .qcard:after{display:block}
+  .home-hero h2{font-size:21px;margin:20px 0 12px}
+}
+@media(max-width:365px){
+  .wordmark small{display:none}
+  .wordmark{font-size:18px}
+  .copy{padding-inline:14px}
+  .copy h1{font-size:17px}
+  .landscape{width:285px}
+  .quiz-config{padding:14px}
+}
+
+
+/* Cuaderno de estudio */
+:root{--radius:15px}
+:root[data-theme=light]{
+  --paper:#f4f6f3;--card:#fff;--line:#dde5de;--accent:#11655d;--accent-soft:#e2f1e8;
+  --ink:#15373a;--ink2:#526966;--beni:#935120;--beni-soft:#fff0dc
+}
+@media(prefers-color-scheme:light){
+  :root:not([data-theme]){
+    --paper:#f4f6f3;--card:#fff;--line:#dde5de;--accent:#11655d;--accent-soft:#e2f1e8;
+    --ink:#15373a;--ink2:#526966;--beni:#935120;--beni-soft:#fff0dc
+  }
+}
+.wordmark span{background:#17665d}
+.home-hero h2,.wordmark,.copy h1{font-family:var(--font-ui);font-weight:700;letter-spacing:-.03em}
+.cover{background:linear-gradient(115deg,#10363a 12%,#26535a 62%,#8ca29a);color:white;border:0;border-radius:20px}
+.copy{padding:27px 32px}
+.copy h1{font-size:41px;margin:6px 0}
+.copy .eyebrow{color:#ffd39e}
+.copy p{color:#edf4ee}
+.resume{background:#ffcf91;color:#133536;border-radius:30px}
+.landscape{width:560px}
+.today{display:grid;grid-template-columns:1.75fr 1fr;gap:16px;margin-top:18px}
+.study,#daily{border:1px solid var(--line);border-radius:18px;padding:20px 22px;background:var(--card)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.home-hero h2{font-size:20px}
+.row h2{margin:0}
+#visited{font-size:13px;color:var(--ink2)}
+#lessons{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;margin-top:16px}
+#lessons a{display:grid;place-items:center;min-height:36px;border-radius:9px;background:var(--paper);color:var(--ink);font-weight:600;font-size:14px;text-decoration:none}
+#lessons a.seen{background:var(--accent-soft);color:var(--accent)}
+#lessons a.last,#lessons a:hover{background:#17665d;color:white}
+#daily{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:20px;color:var(--ink);text-decoration:none;background:var(--beni-soft);border-color:transparent;font-size:14px;overflow-wrap:anywhere}
+#daily:hover{border-color:var(--beni)}
+#daily .eyebrow{grid-column:1/-1}
+#daily .character{font:74px/1.1 var(--font-jp);color:var(--beni)}
+#daily strong{font-size:18px}
+.gridtitle:after{display:none}
+.qcard{border-radius:15px;padding:15px 16px;box-shadow:none}
+.qcard:after{content:"↗";font:16px var(--font-ui)}
+.qk,#practice .qk{border-radius:13px;background:var(--accent-soft);color:var(--accent)}
+.qcard:nth-child(3n+2) .qk{background:var(--beni-soft);color:var(--beni)}
+.qcard:nth-child(3n) .qk{background:#e8e9f9;color:#524888}
+@media(min-width:1081px){
+  body{padding-left:216px}
+  .wordmark{position:fixed;left:0;top:0;width:216px;height:84px;justify-content:center;color:#fff;background:#113738}
+  .wordmark span{background:#ffcf91;color:#163536}
+  .wordmark small{color:#ffcf91}
+  header.site{background:var(--paper);border:0}
+  .brand-row,main{max-width:1180px;padding-inline:34px}
+  main{padding-top:8px}
+  .brand-row{padding-block:20px}
+  .brand-sub{font-size:16px;font-weight:600;color:var(--ink)}
+  .gsearch input,.hbtn{background:var(--card);border-radius:20px}
+  .gsearch input{padding-left:18px}
+  nav.tabs{position:fixed;left:0;top:84px;bottom:0;background:#113738;flex-direction:column;gap:4px;width:216px;padding:12px 15px 32px;overflow:auto}
+  nav.tabs button{border:0;color:#cee1da;text-align:left;padding:11px 16px;border-radius:10px;font-size:15px}
+  nav.tabs button .k{color:#90c7bc;margin-right:13px;font-size:17px}
+  nav.tabs button.active,nav.tabs button:hover{background:#2b5654;color:white}
+  nav.tabs button.active .k{color:#ffcf91}
+  nav.tabs button:nth-child(2),nav.tabs button:nth-child(8){margin-top:19px}
+  nav.tabs button:focus-visible{outline-color:#ffcf91}
+  .lesson-block{scroll-margin-top:94px}
+}
+@media(max-width:1210px){
+  #lessons{grid-template-columns:repeat(9,1fr)}
+}
+@media(max-width:860px){
+  .today{grid-template-columns:1fr}
+  #daily{grid-template-columns:auto 1fr;gap:3px 18px}
+  #daily .character{grid-row:1/3;grid-column:1}
+  #daily .eyebrow{grid-column:2}
+}
+@media(max-width:760px){
+  .copy{padding:20px 18px 112px}
+  .copy h1{font-size:30px}
+  .landscape{width:355px}
+  .today{gap:12px;margin-top:12px}
+  .study,#daily{padding:15px}
+  .row h2{font-size:17px}
+  #visited{font-size:12px}
+  #lessons{grid-template-columns:repeat(5,1fr);gap:5px;margin-top:12px}
+  #lessons a{min-height:34px}
+  .qcard{padding:12px}
+}

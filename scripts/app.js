@@ -38,6 +38,23 @@
   }
 
   function initTabs() {
+    const menu = $("#menuToggle");
+    const toggle = open => {
+      $("#tabs").classList.toggle("open", open);
+      menu.setAttribute("aria-expanded", String(open));
+      menu.setAttribute("aria-label", open ? "Cerrar navegación" : "Abrir navegación");
+    };
+    menu.addEventListener("click", () => toggle(!$("#tabs").classList.contains("open")));
+    document.addEventListener("click", e => {
+      if (!menu.contains(e.target)) toggle(false);
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && $("#tabs").classList.contains("open")) {
+        toggle(false);
+        menu.focus();
+      }
+    });
+    window.addEventListener("hashchange", () => toggle(false));
     $("#tabs").addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return;
       N5.go("#/" + b.dataset.t);

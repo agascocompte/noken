@@ -10,10 +10,12 @@
 
 <header class="site">
   <div class="brand-row">
-    <span class="brand jp">日本<span class="go">語</span>能力試験 N5</span>
-    <span class="brand-sub">Minna no Nihongo I · L1–25</span>
+
+    <button id="menuToggle" aria-controls="tabs" aria-expanded="false" aria-label="Abrir navegación">☰</button>
+    <a class="wordmark" href="#/inicio"><span lang="ja">日</span>Nōken <small>N5</small></a>
+    <span class="brand-sub">Mi espacio de estudio</span>
     <div class="gsearch">
-      <input id="gSearch" type="search" placeholder="Buscar en toda la guía… (palabras, kanji, verbos, gramática)" aria-label="Búsqueda global" autocomplete="off">
+      <input id="gSearch" type="search" placeholder="Buscar en la guía…" aria-label="Búsqueda global" autocomplete="off">
       <span class="slash">/</span>
       <div class="gresults" id="gResults"></div>
     </div>
@@ -21,7 +23,7 @@
     <button id="selBtn" class="hbtn" type="button" title="Modo selección: marcar para exportar o para el test">☑ Seleccionar</button>
     <button id="themeBtn" class="hbtn" type="button" title="Cambiar tema">◐</button>
   </div>
-  <nav class="tabs" id="tabs">
+  <nav class="tabs" id="tabs" aria-label="Secciones">
     <button data-t="inicio"><span class="k">始</span>Inicio</button>
     <button data-t="vocabulario"><span class="k">語</span>Vocabulario</button>
     <button data-t="gramatica"><span class="k">文</span>Gramática</button>
@@ -38,19 +40,50 @@
 <main>
   <!-- ========== Inicio ========== -->
   <section class="panel" id="p-inicio">
+
     <div class="home-hero">
-      <p class="big jp">頑張って、<span class="r">アルトゥーロ</span>さん。</p>
-      <p class="lead">Todo el Minna no Nihongo I resumido para consultar mientras estudias: vocabulario, gramática por lección o por tema, conjugaciones con la partícula que rige cada verbo, los kanji del N5 y chuletas de referencia. Busca desde arriba (tecla <b>/</b>) y llega a cualquier cosa en dos pulsaciones.</p>
+      <div class="cover">
+        <svg class="landscape" viewBox="0 0 640 260" aria-hidden="true">
+<defs>
+ <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#486b72"/><stop offset="1" stop-color="#bdc9b8"/></linearGradient>
+ <g id="cedar" fill="#16444a"><path d="M0 0l-2 0 1-28h2L2 0Z M0-55l-6 18 3-1-6 11 4-2-7 12 5-2-8 12 15-4 14 4-8-12 5 2-6-12 4 2-6-11 3 1Z"/></g>
+</defs>
+<circle cx="480" cy="104" r="73" fill="#ffb075"/>
+<g fill="none" stroke="#ffdfb1" stroke-linecap="round" opacity=".8">
+<path d="M197 67h99m-50 6h78M512 52h78m-49 5h67M63 136h124m-43-6h65M457 104h154m-118 6h61"/>
+</g>
+<path fill="#90aa9d" d="M0 198 Q100 156 190 164T355 132T470 145T640 89V260H0Z"/><path fill="#648a84" d="M0 193 Q80 100 180 147T350 166T490 165T640 112V260H0Z"/><g fill="none" stroke="#ffe0a6" stroke-width="1.9" stroke-linecap="round"><path d="M146 90q9 0 14 7 3-9 14-12m-5-17q6-1 10 5 3-6 9-7m16 18q5 0 8 4 2-5 8-7"/></g>
+<path fill="#16444a" opacity="0.25" d="M0 260 L0 178.0L5 179.1L10 181.9L15 180.2L20 179.4L25 180.6L30 181.6L35 181.9L40 182.7L45 183.5L50 181.1L55 181.6L60 180.1L65 180.0L70 182.2L75 179.9L80 179.1L85 180.2L90 180.6L95 182.0L100 180.2L105 180.5L110 183.1L115 184.2L120 183.3L125 183.7L130 186.6L135 186.9L140 187.8L145 188.0L150 188.4L155 189.6L160 188.7L165 192.4L170 189.4L175 188.5L180 190.1L185 190.2L190 187.1L195 186.0L200 184.9L205 183.3L210 181.6L215 181.3L220 180.0L225 176.7L230 174.7L235 172.6L240 167.2L245 167.2L250 164.6L255 162.0L260 159.2L265 158.9L270 154.7L275 155.6L280 152.8L285 154.6L290 153.7L295 153.2L300 150.2L305 152.5L310 151.5L315 150.1L320 153.3L325 154.9L330 155.0L335 153.6L340 155.5L345 158.2L350 155.9L355 159.2L360 160.0L365 157.8L370 161.5L375 162.3L380 161.0L385 160.9L390 162.6L395 160.1L400 161.8L405 159.3L410 161.5L415 160.1L420 158.8L425 162.1L430 161.7L435 158.6L440 158.7L445 159.6L450 160.1L455 160.3L460 158.9L465 159.2L470 159.6L475 157.2L480 157.9L485 158.7L490 160.4L495 161.7L500 161.9L505 162.4L510 162.4L515 164.9L520 166.7L525 165.5L530 168.1L535 167.8L540 166.2L545 168.0L550 169.6L555 167.9L560 167.9L565 166.2L570 163.4L575 162.1L580 161.2L585 160.3L590 158.5L595 155.0L600 154.6L605 151.9L610 148.9L615 145.0L620 141.5L625 138.8L630 138.0L635 134.3L640 133.9V260Z"/><path fill="#16444a" opacity="0.45999999999999996" d="M0 260 L0 226.2L5 225.3L10 224.4L15 222.2L20 221.8L25 218.5L30 216.4L35 216.5L40 214.2L45 212.8L50 210.9L55 206.2L60 204.4L65 201.7L70 202.1L75 198.1L80 195.9L85 194.5L90 194.9L95 191.4L100 193.4L105 190.1L110 191.3L115 188.6L120 187.5L125 187.7L130 190.1L135 190.7L140 189.2L145 191.9L150 191.3L155 191.6L160 192.2L165 192.6L170 191.5L175 192.9L180 192.8L185 191.0L190 192.4L195 192.8L200 189.2L205 191.4L210 189.0L215 190.2L220 189.9L225 189.0L230 188.2L235 185.4L240 187.1L245 185.0L250 185.9L255 183.6L260 184.8L265 182.9L270 184.8L275 186.1L280 185.5L285 186.9L290 187.4L295 188.6L300 193.0L305 192.1L310 197.0L315 198.4L320 198.7L325 201.4L330 203.3L335 207.2L340 209.2L345 209.4L350 213.5L355 216.0L360 216.1L365 217.5L370 219.0L375 220.5L380 221.7L385 223.2L390 222.2L395 221.8L400 220.9L405 223.7L410 223.8L415 221.0L420 221.7L425 220.6L430 217.5L435 218.8L440 215.6L445 216.5L450 214.7L455 211.9L460 211.7L465 207.2L470 208.0L475 203.2L480 202.2L485 202.3L490 202.1L495 198.2L500 198.3L505 196.8L510 195.6L515 193.3L520 192.8L525 193.4L530 191.9L535 191.2L540 187.6L545 187.4L550 182.8L555 180.9L560 180.3L565 179.9L570 176.9L575 174.5L580 171.5L585 168.2L590 165.4L595 162.5L600 155.9L605 153.9L610 150.3L615 148.7L620 143.8L625 140.5L630 139.0L635 135.1L640 131.3V260Z"/><path fill="#16444a" opacity="0.6699999999999999" d="M0 260 L0 228.1L5 226.8L10 223.1L15 222.4L20 222.8L25 221.7L30 219.9L35 218.9L40 215.8L45 213.8L50 213.0L55 214.2L60 213.6L65 210.6L70 211.3L75 209.2L80 208.5L85 211.0L90 211.6L95 209.5L100 212.5L105 214.3L110 212.6L115 216.2L120 216.3L125 217.2L130 222.4L135 221.7L140 226.5L145 229.0L150 230.3L155 232.4L160 235.8L165 235.2L170 239.7L175 241.5L180 242.1L185 243.8L190 246.4L195 246.6L200 245.1L205 244.9L210 247.4L215 247.4L220 247.1L225 246.5L230 248.2L235 246.9L240 246.5L245 244.3L250 245.8L255 243.3L260 244.8L265 243.1L270 245.9L275 243.7L280 243.2L285 242.6L290 243.8L295 243.4L300 243.2L305 244.4L310 246.2L315 246.2L320 246.3L325 246.7L330 249.7L335 248.0L340 248.0L345 251.3L350 251.0L355 250.4L360 249.4L365 248.2L370 250.2L375 247.7L380 248.0L385 244.1L390 241.8L395 243.6L400 238.4L405 237.0L410 235.0L415 233.9L420 230.3L425 227.3L430 224.6L435 224.1L440 221.8L445 219.2L450 217.5L455 213.3L460 213.8L465 208.8L470 206.0L475 203.9L480 203.9L485 203.4L490 200.9L495 200.6L500 200.9L505 199.3L510 200.1L515 199.2L520 198.2L525 196.2L530 197.6L535 196.9L540 198.8L545 199.2L550 195.5L555 198.1L560 196.9L565 196.7L570 196.3L575 193.3L580 191.9L585 190.9L590 190.1L595 190.2L600 188.9L605 186.6L610 184.4L615 183.8L620 183.2L625 183.9L630 181.2L635 181.5L640 177.9V260Z"/>
+<path fill="#16444a" d="M0 259Q117 214 245 245T502 223L640 168V260H0Z"/>
+<use href="#cedar" transform="translate(462 239) scale(0.48)"/><use href="#cedar" transform="translate(562 202) scale(0.76)"/><use href="#cedar" transform="translate(559 203) scale(0.52)"/><use href="#cedar" transform="translate(567 200) scale(0.46)"/><use href="#cedar" transform="translate(623 179) scale(0.36)"/><use href="#cedar" transform="translate(635 175) scale(0.40)"/><use href="#cedar" transform="translate(507 222) scale(0.27)"/><use href="#cedar" transform="translate(461 239) scale(0.76)"/><use href="#cedar" transform="translate(584 194) scale(0.66)"/><use href="#cedar" transform="translate(598 189) scale(0.34)"/><use href="#cedar" transform="translate(493 227) scale(0.27)"/><use href="#cedar" transform="translate(553 205) scale(0.22)"/><use href="#cedar" transform="translate(601 187) scale(0.67)"/><use href="#cedar" transform="translate(618 181) scale(0.28)"/><use href="#cedar" transform="translate(619 181) scale(0.54)"/><use href="#cedar" transform="translate(620 180) scale(0.33)"/><use href="#cedar" transform="translate(471 235) scale(0.25)"/><use href="#cedar" transform="translate(587 193) scale(0.68)"/><use href="#cedar" transform="translate(457 241) scale(0.41)"/><use href="#cedar" transform="translate(473 235) scale(0.16)"/><use href="#cedar" transform="translate(625 178) scale(0.65)"/><use href="#cedar" transform="translate(576 197) scale(0.55)"/><use href="#cedar" transform="translate(633 175) scale(0.38)"/><use href="#cedar" transform="translate(576 197) scale(0.23)"/><use href="#cedar" transform="translate(459 240) scale(0.45)"/><use href="#cedar" transform="translate(542 209) scale(0.39)"/><use href="#cedar" transform="translate(603 187) scale(0.76)"/><use href="#cedar" transform="translate(544 208) scale(0.37)"/><use href="#cedar" transform="translate(451 243) scale(0.48)"/><use href="#cedar" transform="translate(500 225) scale(0.29)"/><use href="#cedar" transform="translate(475 234) scale(0.39)"/><use href="#cedar" transform="translate(496 226) scale(0.48)"/><use href="#cedar" transform="translate(457 241) scale(0.73)"/><use href="#cedar" transform="translate(500 225) scale(0.20)"/><use href="#cedar" transform="translate(621 180) scale(0.77)"/><use href="#cedar" transform="translate(573 198) scale(0.17)"/><use href="#cedar" transform="translate(477 233) scale(0.37)"/><use href="#cedar" transform="translate(560 203) scale(0.55)"/><use href="#cedar" transform="translate(588 192) scale(0.64)"/><use href="#cedar" transform="translate(581 195) scale(0.53)"/><use href="#cedar" transform="translate(448 244) scale(0.17)"/><use href="#cedar" transform="translate(606 186) scale(0.66)"/><use href="#cedar" transform="translate(590 192) scale(0.45)"/><use href="#cedar" transform="translate(543 209) scale(0.72)"/><use href="#cedar" transform="translate(442 246) scale(0.41)"/><use href="#cedar" transform="translate(530 214) scale(0.20)"/><use href="#cedar" transform="translate(526 215) scale(0.41)"/><use href="#cedar" transform="translate(631 176) scale(0.41)"/><use href="#cedar" transform="translate(636 174) scale(0.56)"/><use href="#cedar" transform="translate(563 202) scale(0.50)"/><use href="#cedar" transform="translate(556 204) scale(0.73)"/><use href="#cedar" transform="translate(548 207) scale(0.66)"/><use href="#cedar" transform="translate(451 243) scale(0.78)"/><use href="#cedar" transform="translate(561 202) scale(0.75)"/><use href="#cedar" transform="translate(464 238) scale(0.35)"/><use href="#cedar" transform="translate(612 183) scale(0.65)"/><use href="#cedar" transform="translate(527 215) scale(0.44)"/><use href="#cedar" transform="translate(590 192) scale(0.33)"/><use href="#cedar" transform="translate(545 208) scale(0.76)"/><use href="#cedar" transform="translate(614 182) scale(0.76)"/><use href="#cedar" transform="translate(609 185) scale(0.62)"/><use href="#cedar" transform="translate(612 183) scale(0.27)"/><use href="#cedar" transform="translate(588 192) scale(0.60)"/><use href="#cedar" transform="translate(454 242) scale(0.77)"/><use href="#cedar" transform="translate(568 199) scale(0.59)"/><use href="#cedar" transform="translate(608 185) scale(0.71)"/><use href="#cedar" transform="translate(568 200) scale(0.67)"/><use href="#cedar" transform="translate(516 219) scale(0.49)"/><use href="#cedar" transform="translate(553 205) scale(0.65)"/><use href="#cedar" transform="translate(87 242) scale(0.49)"/><use href="#cedar" transform="translate(163 237) scale(0.39)"/><use href="#cedar" transform="translate(49 250) scale(0.40)"/><use href="#cedar" transform="translate(164 238) scale(0.22)"/><use href="#cedar" transform="translate(73 245) scale(0.57)"/><use href="#cedar" transform="translate(143 236) scale(0.44)"/><use href="#cedar" transform="translate(179 240) scale(0.69)"/><use href="#cedar" transform="translate(83 243) scale(0.63)"/><use href="#cedar" transform="translate(179 240) scale(0.23)"/><use href="#cedar" transform="translate(58 248) scale(0.16)"/><use href="#cedar" transform="translate(136 236) scale(0.66)"/><use href="#cedar" transform="translate(59 248) scale(0.53)"/><use href="#cedar" transform="translate(24 254) scale(0.55)"/><use href="#cedar" transform="translate(42 252) scale(0.34)"/><use href="#cedar" transform="translate(154 237) scale(0.36)"/><use href="#cedar" transform="translate(138 236) scale(0.53)"/><use href="#cedar" transform="translate(142 236) scale(0.56)"/><use href="#cedar" transform="translate(6 256) scale(0.71)"/><use href="#cedar" transform="translate(63 247) scale(0.57)"/><use href="#cedar" transform="translate(61 248) scale(0.39)"/><use href="#cedar" transform="translate(66 247) scale(0.41)"/><use href="#cedar" transform="translate(133 236) scale(0.15)"/><use href="#cedar" transform="translate(93 241) scale(0.51)"/><use href="#cedar" transform="translate(100 240) scale(0.42)"/><use href="#cedar" transform="translate(100 240) scale(0.71)"/><use href="#cedar" transform="translate(163 238) scale(0.43)"/><use href="#cedar" transform="translate(111 238) scale(0.25)"/><use href="#cedar" transform="translate(153 237) scale(0.47)"/><use href="#cedar" transform="translate(71 246) scale(0.24)"/><use href="#cedar" transform="translate(72 245) scale(0.72)"/><use href="#cedar" transform="translate(23 255) scale(0.61)"/><use href="#cedar" transform="translate(51 250) scale(0.17)"/><use href="#cedar" transform="translate(158 237) scale(0.74)"/>
+<g fill="#12363d" transform="translate(491 211)"><path d="M-39 4l5-110h8l2 110zm63 0 2-110h8L39 4zM-62-121Q0-110 62-121l-6 10Q0-101-56-111zM-52-108H52v6H-52zM-48-90H48v7H-48zM-5-107H5v22H-5z"/></g>
+</svg>
+
+        <div class="copy">
+          <div class="eyebrow">Minna no Nihongo I · N5</div>
+          <h1>Hola, Arturo</h1>
+          <p id="resumeTitle"></p>
+          <a class="resume" id="resume"></a>
+        </div>
+      </div>
+      <div class="today">
+        <div class="study"><div class="row"><h2>Mis lecciones</h2><span id="visited"></span></div>
+        <div id="lessons"></div></div>
+        <a id="daily"></a>
+      </div>
+      <h2 class="gridtitle">Biblioteca</h2>
       <div class="quickgrid" id="quickGrid"></div>
-      <div class="home-notes">
-        <h3 class="hsub">El examen N5</h3>
+      <h2 class="gridtitle">Practicar</h2>
+      <div class="quickgrid" id="practice"></div>
+      <details class="home-notes"><summary>Cómo es el examen N5</summary>
+
         <ul>
           <li><b><ruby>言語知識<rt>げんごちしき</rt></ruby> (<ruby>文字<rt>もじ</rt></ruby>・<ruby>語彙<rt>ごい</rt></ruby>)</b> — vocabulario y escritura, 20 min.</li>
           <li><b><ruby>言語知識<rt>げんごちしき</rt></ruby> (<ruby>文法<rt>ぶんぽう</rt></ruby>)・<ruby>読解<rt>どっかい</rt></ruby></b> — gramática y lectura, 40 min.</li>
           <li><b><ruby>聴解<rt>ちょうかい</rt></ruby></b> — comprensión auditiva, 30 min (usa los audios del Minna y exámenes de práctica oficiales).</li>
           <li>Se aprueba con ~80 de 180 puntos, con mínimo de 38/120 en idioma + lectura y 19/60 en audición.</li>
         </ul>
-      </div>
+      </details>
     </div>
   </section>
 

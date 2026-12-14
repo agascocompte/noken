@@ -30,8 +30,12 @@
       const el = document.getElementById("p-" + id);
       if (el) el.classList.toggle("active", s === def);
     }
-    for (const b of N5.$$("#tabs button"))
-      b.classList.toggle("active", b.dataset.t === def.id);
+    for (const b of N5.$$("#tabs button")) {
+      const current = b.dataset.t === def.id;
+      b.classList.toggle("active", current);
+      if (current) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    }
     def.onRoute?.(route);
     N5.afterRoute?.(route, def);
     if (!route.params.toString() && !route.sub) window.scrollTo({ top: 0 });
