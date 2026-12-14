@@ -34,8 +34,18 @@
         { icono: "ア", titulo: "Katakana", html: kanaCard(true) },
         ...N5.data.reference
       ];
+      const jump = $("#refJump");
+      jump.add(new Option("Ir a una ficha…", ""));
+      cards.forEach((card, i) => jump.add(new Option(card.titulo, i)));
+      jump.addEventListener("change", () => {
+        if (jump.value === "") return;
+        const card = $("#refGrid").children[jump.value];
+        card.focus({ preventScroll: true });
+        card.scrollIntoView({ block: "start" });
+        jump.value = "";
+      });
       $("#refGrid").innerHTML = cards.map(c => `
-        <div class="refcard${c.ancha ? " ancha" : ""}">
+        <div tabindex="-1" class="refcard${c.ancha ? " ancha" : ""}">
           <h3><span class="k jp">${c.icono}</span>${c.titulo}</h3>
           ${ruby(c.html)}
         </div>`).join("");

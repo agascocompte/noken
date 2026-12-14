@@ -5,18 +5,27 @@
   const { $, $$, esc, ruby, rubyEsc } = N5;
   let tema = "all";
 
+  function report() {
+    const total = $("#dList").childElementCount;
+    const seen = $$("#dList .open").length;
+    $("#drillStatus").innerHTML = `<span>${seen} de ${total} respuestas visibles</span>
+      <progress value="${seen}" max="${total}" aria-label="Respuestas visibles"></progress>`;
+  }
+
   function render() {
+    let n = 0;
     let html = "";
     for (const d of N5.data.drills) {
       if (tema !== "all" && d.tema !== tema) continue;
       html += `<div class="exercise">
-        <span class="etag">${esc(d.tema)}</span>
+        <span class="drill-num">${String(++n).padStart(2, "0")}</span><span class="etag">${esc(d.tema)}</span>
         <p class="eq jp">${ruby(d.pregunta)}</p>
-        <button class="toggle" type="button">Ver respuesta</button>
+        <button class="toggle" aria-expanded="false" type="button">Ver respuesta</button>
         <div class="ans"><div class="a jp">${rubyEsc(d.respuesta)}</div><div class="why">${ruby(d.explicacion)}</div></div>
       </div>`;
     }
     $("#dList").innerHTML = html;
+    report();
   }
 
   N5.registerSection({
@@ -34,7 +43,8 @@
       $("#dList").addEventListener("click", e => {
         const b = e.target.closest(".toggle"); if (!b) return;
         const ex = b.closest(".exercise");
-        ex.classList.toggle("open");
+        b.setAttribute("aria-expanded", ex.classList.toggle("open"));
+        report();
         b.textContent = ex.classList.contains("open") ? "Ocultar respuesta" : "Ver respuesta";
       });
       render();

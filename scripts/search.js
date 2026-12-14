@@ -51,12 +51,12 @@
     const qs = encodeURIComponent(q.trim());
     const grupos = [];
     if (r.vocab.length) grupos.push(`<div class="ggroup">Vocabulario</div>` + r.vocab.map(w =>
-      `<button class="gitem" data-go="#/vocabulario?q=${qs}"><span class="gja">${esc(w.kana)}${w.kanji ? " " + esc(w.kanji) : ""}</span><span class="ges">${esc(w.es)} · ${N5.fuenteDe(w)?.nombre || "L" + w.leccion}</span></button>`).join(""));
+      `<button class="gitem" data-go="#/vocabulario?q=${qs}&item=${encodeURIComponent(N5.selId.vocab(w))}"><span class="gja">${esc(w.kana)}${w.kanji ? " " + esc(w.kanji) : ""}</span><span class="ges">${esc(w.es)} · ${N5.fuenteDe(w)?.nombre || "L" + w.leccion}</span></button>`).join(""));
     if (r.verbos.length) grupos.push(`<div class="ggroup">Verbos</div>` + r.verbos.map(v =>
-      `<button class="gitem" data-go="#/verbos?q=${qs}"><span class="gja">${esc(v.kana)}${v.kanji ? " " + esc(v.kanji) : ""}</span><span class="ges">${esc(v.es)}</span></button>`).join(""));
-    if (r.adjetivos.length) grupos.push(`<div class="ggroup">Adjetivos</div>` + r.adjetivos.map(w => `<button class="gitem" data-go="#/adjetivos?q=${qs}"><span class="gja">${esc(w.kana)} ${esc(w.kanji)}</span><span class="ges">${esc(w.es)}</span></button>`).join(""));
+      `<button class="gitem" data-go="#/verbos?q=${qs}&item=${encodeURIComponent(N5.selId.verbo(v))}"><span class="gja">${esc(v.kana)}${v.kanji ? " " + esc(v.kanji) : ""}</span><span class="ges">${esc(v.es)}</span></button>`).join(""));
+    if (r.adjetivos.length) grupos.push(`<div class="ggroup">Adjetivos</div>` + r.adjetivos.map(w => `<button class="gitem" data-go="#/adjetivos?q=${qs}&item=${encodeURIComponent(N5.selId.adjetivo(w))}"><span class="gja">${esc(w.kana)} ${esc(w.kanji)}</span><span class="ges">${esc(w.es)}</span></button>`).join(""));
     if (r.kanji.length) grupos.push(`<div class="ggroup">Kanji</div>` + r.kanji.map(k =>
-      `<button class="gitem" data-go="#/kanji?q=${qs}"><span class="gja">${k.kanji}</span><span class="ges">${esc(k.significado)}</span></button>`).join(""));
+      `<button class="gitem" data-go="#/kanji?q=${qs}&item=${encodeURIComponent(N5.selId.kanji(k))}"><span class="gja">${k.kanji}</span><span class="ges">${esc(k.significado)}</span></button>`).join(""));
     if (r.gramatica.length) grupos.push(`<div class="ggroup">Gramática</div>` + r.gramatica.map(g =>
       `<button class="gitem" data-go="#/gramatica/l${g.leccion}?p=${g.idx}"><span class="gja">${esc(sinFurigana(g.p.patron))}</span><span class="ges">${esc(glosa(g.p.explicacion))} · 第${g.leccion}課</span></button>`).join(""));
     box.innerHTML = grupos.length ? grupos.join("") : `<div class="gnone">Sin resultados para «${esc(q)}»</div>`;
@@ -68,23 +68,48 @@
   N5.initSearch = () => {
     const input = $("#gSearch");
     let t;
+    const results = $("#gResults");
+    function refresh() {
+      clearTimeout(t);
+      pintar(buscar(input.value), input.value);
+    }
+    results.addEventListener("keydown", e => {
+      const buttons = [...results.querySelectorAll("button")];
+      if (e.key === "Escape") { cerrar(); input.focus(); }
+      if (!["ArrowDown", "ArrowUp"].includes(e.key)) return;
+      e.preventDefault();
+      const next = buttons.indexOf(e.target) + (e.key === "ArrowDown" ? 1 : -1);
+      (buttons[next] || input).focus();
+    });
     input.addEventListener("input", () => {
       clearTimeout(t);
-      t = setTimeout(() => pintar(buscar(input.value), input.value), 120);
+      cerrar();
+      t = setTimeout(refresh, 120);
     });
     input.addEventListener("keydown", e => {
-      if (e.key === "Escape") { input.value = ""; cerrar(); input.blur(); }
+      if (e.isComposing) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        refresh();
+        const items = results.querySelectorAll("button");
+        items[e.key === "ArrowDown" ? 0 : items.length - 1]?.focus();
+      }
+      if (e.key === "Escape") { clearTimeout(t); input.value = ""; cerrar(); input.blur(); }
       if (e.key === "Enter") {
+        refresh();
         const first = $("#gResults .gitem");
-        if (first) { N5.go(first.dataset.go); cerrar(); input.blur(); }
+        if (first) { first.click(); input.blur(); }
       }
     });
     $("#gResults").addEventListener("click", e => {
       const b = e.target.closest(".gitem"); if (!b) return;
       N5.go(b.dataset.go); cerrar(); input.value = "";
     });
+    document.addEventListener("focusin", e => {
+      if (!e.target.closest(".gsearch")) { clearTimeout(t); cerrar(); }
+    });
     document.addEventListener("click", e => {
-      if (!e.target.closest(".gsearch")) cerrar();
+      if (!e.target.closest(".gsearch")) { clearTimeout(t); cerrar(); }
     });
     // atajo «/»: enfoca la búsqueda desde cualquier sitio (salvo si ya escribes en un campo)
     document.addEventListener("keydown", e => {

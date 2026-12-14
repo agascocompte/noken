@@ -32,10 +32,10 @@
         ? `<span class="n5tag ${k.n5}" title="${k.n5 === "seguro" ? "Coinciden en darlo por N5 al menos dos de las tres listas consultadas" : "Solo en la lista antigua de 103"}">${INSIGNIA[k.n5]}</span>` : "";
       html += `<div class="kcard" tabindex="0" role="button" aria-expanded="false">
         <span class="selcell">${N5.selBox(N5.selId.kanji(k))}</span>
-        <span class="glyph">${k.kanji}</span>
+        <span class="glyph" lang="ja">${k.kanji}</span>
         <div class="kmean">${esc(k.significado)} ${insignia}</div>
         <div class="kread">${k.on ? `<b>ON</b> ${esc(k.on)}` : ""}${k.on && k.kun ? " · " : ""}${k.kun ? `<b>kun</b> ${esc(k.kun)}` : ""}</div>
-        <div class="kex">${k.ejemplos.map(e => `<div><span class="jp">${esc(e.palabra)}</span> <span class="muted">${esc(e.lectura)}</span> — ${esc(e.es)}</div>`).join("")}</div>
+        <span class="show-examples">Ejemplos</span><div class="kex">${k.ejemplos.map(e => `<div><span class="jp">${esc(e.palabra)}</span> <span class="muted">${esc(e.lectura)}</span> — ${esc(e.es)}</div>`).join("")}</div>
       </div>`;
     }
     $("#kGrid").innerHTML = html || `<p class="muted">Sin resultados</p>`;
@@ -65,6 +65,7 @@
       });
       $("#kGrid").addEventListener("keydown", e => {
         if (e.key === "Enter" || e.key === " ") {
+          if (e.target.closest(".selcell")) return;
           const c = e.target.closest(".kcard");
           if (c) { e.preventDefault(); c.click(); }
         }
@@ -73,7 +74,7 @@
     },
     onRoute({ params }) {
       if (params.has("q")) $("#kSearch").value = params.get("q");
-      if (params.has("nivel")) marcaNivel(params.get("nivel"));
+      if (params.has("q") || params.has("nivel")) marcaNivel(params.get("nivel"));
       if (params.has("q") || params.has("nivel")) render();
     }
   });

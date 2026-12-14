@@ -13,7 +13,7 @@
   const cuadra = v => part === "all" || (part === "sin" ? v.particula === "—" : particulasDe(v).includes(part));
 
   const dicLabel = v => v.kana + (v.kanji ? " " + v.kanji : "") + (v.grupoTrampa ? " ★" : "");
-  const cell = (v, forma) => esc(v[forma]) + ((v.irregularEn || []).includes(forma) ? " ★" : "");
+  const cell = (v, forma) => esc(v[forma]) + ((v.irregularEn || []).includes(forma) ? ' <span class="irregular" title="Forma irregular">★</span>' : "");
 
   function render() {
     const q = normQuery($("#vbSearch").value);
@@ -70,7 +70,10 @@
       render();
     },
     onRoute({ params }) {
-      if (params.has("particula")) {
+      if (params.has("q") || params.has("particula")) {
+        group = "all";
+        $("#vbSearch").value = "";
+        $$("#vbGroups button").forEach(x => x.classList.toggle("on", x.dataset.g === group));
         // sin pastilla para esa partícula el filtro quedaría sin forma de deshacerse
         const pedida = params.get("particula");
         part = [...$$("#vbParticles button")].some(b => b.dataset.p === pedida) ? pedida : "all";

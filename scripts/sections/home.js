@@ -35,9 +35,7 @@
   N5.registerSection({
     id: "inicio", titulo: "Inicio",
     init() {
-      $("#gList").addEventListener("toggle", e => {
-        if (!document.activeElement?.matches("#gOpenAll") && e.target.open && e.target.matches("details.lesson-block")) remember(+e.target.id.slice(2));
-      }, true);
+      N5.rememberLesson = remember;
       const cards = [
         ["vocabulario", "語", "Vocabulario", data.vocab.length.toLocaleString("es-ES") + " palabras"],
         ["gramatica", "文", "Gramática", data.grammar.reduce((a,l) => a+l.puntos.length,0) + " puntos"],

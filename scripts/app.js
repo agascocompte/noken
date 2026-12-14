@@ -44,7 +44,13 @@
       menu.setAttribute("aria-expanded", String(open));
       menu.setAttribute("aria-label", open ? "Cerrar navegación" : "Abrir navegación");
     };
-    menu.addEventListener("click", () => toggle(!$("#tabs").classList.contains("open")));
+    menu.addEventListener("click", () => {
+      toggle(!$("#tabs").classList.contains("open"));
+      if ($("#tabs").classList.contains("open")) $("#tabs button").focus();
+    });
+    document.addEventListener("focusin", e => {
+      if (!e.target.closest("#tabs, #menuToggle")) toggle(false);
+    });
     document.addEventListener("click", e => {
       if (!menu.contains(e.target)) toggle(false);
     });
@@ -65,10 +71,18 @@
     initTema();
     initFurigana();
     initTabs();
-    for (const [, s] of N5.sections) s.init?.();
+    // Inicio registra el historial incluso cuando se abre un enlace a gramática.
+    N5.sections.get("inicio").init();
     N5.initSearch();
     N5.startRouter();
     N5.initExport();   // después del router: necesita saber qué panel está activo
     N5.initAudio();
+    const top = $("#backTop");
+    const updateTop = () => { top.hidden = scrollY < 600; };
+    addEventListener("scroll", updateTop, { passive: true });
+    top.onclick = () => window.scrollTo(0, 0);
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty("--header-height", $("header.site").offsetHeight + "px");
+    }).observe($("header.site"));
   });
 })();

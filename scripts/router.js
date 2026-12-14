@@ -17,6 +17,7 @@
     return { id, sub: rest.join("/"), params: new URLSearchParams(query) };
   }
 
+  const ready = new Set(["inicio"]);
   let anterior = null;
 
   function activate() {
@@ -36,9 +37,23 @@
       if (current) b.setAttribute("aria-current", "page");
       else b.removeAttribute("aria-current");
     }
+    if (!ready.has(def.id)) {
+      def.init?.(route);
+      ready.add(def.id);
+    }
     def.onRoute?.(route);
     N5.afterRoute?.(route, def);
-    if (!route.params.toString() && !route.sub) window.scrollTo({ top: 0 });
+    if (!route.sub || route.sub.startsWith("tema/")) window.scrollTo(0, 0);
+    const target = route.params.get("item");
+    if (target && def.seleccionable) {
+      const match = [...document.querySelectorAll(".panel.active .selbox")]
+        .find(box => box.dataset.id === target)?.closest("tr, .kcard");
+      if (match) {
+        match.scrollIntoView({ block: "center" });
+        match.classList.add("found");
+        setTimeout(() => match.classList.remove("found"), 2400);
+      }
+    }
     document.title = (def.id === "inicio" ? "" : def.titulo + " · ") + "Nōken 5 — Guía de estudio";
   }
 

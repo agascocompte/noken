@@ -17,13 +17,14 @@
   let rows,head,n;
   if(view==="listado"){
    head='<th class="selcell"></th><th>Kanji</th><th>Hiragana</th><th>Romaji</th><th>Español</th><th>Categoría</th><th>Tipo</th>';
-   rows=matches.map(w=>'<tr><td class="selcell">'+N5.selBox(N5.selId.adjetivo(w))+'</td>'+cell(w.kanji,"jpcell jp")+cell(w.kana,"jpcell jp")+cell(w.romaji)+cell(w.es)+cell(w.categoria,"muted")+cell(w.tipo==="i"?"い":"な","jp")+'</tr>');
+   rows=matches.map(w=>'<tr><td class="selcell">'+N5.selBox(N5.selId.adjetivo(w))+'</td>'+cell(w.kanji,"jpcell jp")+cell(w.kana,"jpcell jp")+cell(w.romaji)+cell(w.es)+cell(w.categoria,"muted")+cell(w.tipo==="i"?"い":"な","jp type-"+w.tipo)+'</tr>');
    n=rows.length+" adjetivos";
   }else{
    head='<th>Adjetivo</th><th>'+ (view==="sinonimos"?"Sinónimo o afín":"Antónimo") +'</th><th>Matiz / contexto</th>';
    rows=N5.data.adjectiveRelations[view].filter(([a,b])=>ids.has(a)||ids.has(b)).map(([a,b,note])=>'<tr><td>'+word(by.get(a))+'</td><td>'+word(by.get(b))+'</td>'+cell(note||"—")+'</tr>');
    n=rows.length+" parejas";
   }
+  $("#adjTable").classList.toggle("pairs",view!=="listado");
   $("#adjTable thead").innerHTML="<tr>"+head+"</tr>";
   $("#adjTable tbody").innerHTML=rows.join("")||'<tr><td colspan="7" class="muted">Sin resultados</td></tr>';
   $("#adjCount").textContent=n;

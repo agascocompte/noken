@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nōken 5 — Guía de estudio</title>
 <link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/study.css">
 </head>
 <body>
 
@@ -61,7 +62,7 @@
 
         <div class="copy">
           <div class="eyebrow">Minna no Nihongo I · N5</div>
-          <h1>Hola, Arturo</h1>
+          <h1 lang="ja">頑張って、アルトゥーロさん。</h1>
           <p id="resumeTitle"></p>
           <a class="resume" id="resume"></a>
         </div>
@@ -89,11 +90,12 @@
 
   <!-- ========== Vocabulario ========== -->
   <section class="panel" id="p-vocabulario">
-    <h2>Vocabulario</h2>
-    <p class="lead">Palabras del Minna no Nihongo I por lección, con los verbos de cada una en forma ます (pulsa <span class="verbotag">動</span> para ver sus conjugaciones). «Sección» separa la lista de vocabulario de la hoja de referencia, marcada con <span class="reftag">ref</span>; las de <span class="fuente">総</span> (Sōmatome) y <span class="fuente">＋</span> (ejemplos de la guía) no salen en el Minna. Busca en kana, kanji, romaji o español.</p>
+    <h2 data-mark="語">Vocabulario</h2>
+    <details class="guide"><summary>Cómo leer la tabla</summary><p>Palabras del Minna no Nihongo I por lección, con los verbos de cada una en forma ます (pulsa <span class="verbotag">動</span> para ver sus conjugaciones). «Sección» separa la lista de vocabulario de la hoja de referencia, marcada con <span class="reftag">ref</span>; las de <span class="fuente">総</span> (Sōmatome) y <span class="fuente">＋</span> (ejemplos de la guía) no salen en el Minna. Busca en kana, kanji, romaji o español.</p></details>
     <div class="toolbar">
       <input type="search" id="vSearch" placeholder="Buscar： わたし・私・yo…" aria-label="Buscar vocabulario">
       <select id="vLesson" aria-label="Filtrar por lección"></select>
+      <label class="hide-es"><input type="checkbox" id="hideEs"> Ocultar español</label>
       <span class="count" id="vCount"></span>
     </div>
     <div class="toolbar" id="vSecciones">
@@ -114,7 +116,7 @@
 
   <!-- ========== Gramática ========== -->
   <section class="panel" id="p-gramatica">
-    <h2>Gramática</h2>
+    <h2 data-mark="文">Gramática</h2>
     <p class="lead">Las estructuras del Minna no Nihongo I con explicación y ejemplos traducidos. Dos vistas del mismo contenido: por lección del libro o por tema gramatical.</p>
     <div class="toolbar">
       <div class="seg" id="gViewSeg">
@@ -128,8 +130,8 @@
 
   <!-- ========== Verbos ========== -->
   <section class="panel" id="p-verbos">
-    <h2>Verbos y conjugación</h2>
-    <p class="lead">Todos los verbos del libro con sus formas: ます, diccionario, て, た y ない, la partícula que rige cada uno (en rojo si no es el を de siempre) y un ejemplo. Debajo, plegadas, las reglas de conjugación y el esquema de usos.</p>
+    <h2 data-mark="動">Verbos y conjugación</h2>
+    <details class="guide"><summary>Cómo leer las conjugaciones</summary><p>Todos los verbos del libro con sus formas: ます, diccionario, て, た y ない, la partícula que rige cada uno (en rojo si no es el を de siempre) y un ejemplo. Debajo, plegadas, las reglas de conjugación y el esquema de usos.</p></details>
     <div class="toolbar">
       <input type="search" id="vbSearch" placeholder="Buscar verbo： のむ・飲む・nonde・beber…" aria-label="Buscar verbo">
       <div class="chips" id="vbGroups">
@@ -213,7 +215,8 @@
   </section>
 
   <section class="panel" id="p-adjetivos">
-    <h2>Adjetivos</h2><p class="lead">Lista orientativa N5, relaciones de significado y conjugaciones.</p>
+    <h2 data-mark="形">Adjetivos</h2>
+    <p class="lead">Lista orientativa N5, relaciones de significado y conjugaciones.</p>
     <div class="toolbar"><div class="seg" id="adjViews"><button type="button" data-view="listado" class="on">Listado</button><button type="button" data-view="sinonimos">Sinónimos</button><button type="button" data-view="antonimos">Antónimos</button><button type="button" data-view="conjugaciones">Conjugaciones</button></div></div>
     <div id="adjFilters"><div class="toolbar"><input type="search" id="adjSearch" placeholder="Buscar kanji, kana, romaji o español…" aria-label="Buscar adjetivos"><select id="adjCategory" aria-label="Categoría"></select><span class="count" id="adjCount"></span></div><div class="toolbar"><div class="chips" id="adjTypes"><button data-type="all" class="on">Todos</button><button data-type="i">い</button><button data-type="na">な</button></div></div></div>
     <div class="tablewrap" id="adjTableWrap"><table id="adjTable"><thead></thead><tbody></tbody></table></div>
@@ -235,8 +238,8 @@
   </section>
   <!-- ========== Kanji ========== -->
   <section class="panel" id="p-kanji">
-    <h2>Kanji</h2>
-    <p class="lead">Los 160 kanji de Japonés en viñetas I, en su orden, más algunos del N5. Como el N5 no tiene lista oficial, <span class="n5tag seguro">N5</span> marca los que coinciden en las listas consultadas y <span class="n5tag posible">N5?</span> los que solo están en la antigua de 103. Toca una ficha para ver ejemplos; lecturas <b>ON</b> en katakana y <b>kun</b> en hiragana.</p>
+    <h2 data-mark="漢">Kanji</h2>
+    <details class="guide"><summary>Qué significan los niveles</summary><p>Los 160 kanji de Japonés en viñetas I, en su orden, más algunos del N5. Como el N5 no tiene lista oficial, <span class="n5tag seguro">N5</span> marca los que coinciden en las listas consultadas y <span class="n5tag posible">N5?</span> los que solo están en la antigua de 103. Toca una ficha para ver ejemplos; lecturas <b>ON</b> en katakana y <b>kun</b> en hiragana.</p></details>
     <div class="toolbar">
       <input type="search" id="kSearch" placeholder="Buscar： 日・にち・día…" aria-label="Buscar kanji">
       <span class="count" id="kCount"></span>
@@ -250,18 +253,20 @@
 
   <!-- ========== Referencia ========== -->
   <section class="panel" id="p-referencia">
-    <h2>Referencia rápida</h2>
+    <h2 data-mark="参">Referencia rápida</h2>
     <p class="lead">Las chuletas que hay que saberse de memoria para el examen.</p>
+    <div class="toolbar"><select id="refJump" aria-label="Ir a una ficha"></select></div>
     <div class="refgrid" id="refGrid"></div>
   </section>
 
   <!-- ========== Ejercicios ========== -->
   <section class="panel" id="p-ejercicios">
-    <h2>Ejercicios resueltos</h2>
+    <h2 data-mark="練">Ejercicios resueltos</h2>
     <p class="lead">Preguntas del estilo del examen. Piensa la respuesta antes de destaparla.</p>
     <div class="toolbar">
       <div class="chips" id="dTags"></div>
     </div>
+    <div class="drill-status" id="drillStatus" aria-live="polite"></div>
     <div id="dList"></div>
   </section>
 
@@ -271,7 +276,7 @@
 
   <!-- ========== Test ========== -->
   <section class="panel" id="p-test">
-    <h2>Autoevaluación</h2>
+    <h2 data-mark="試">Autoevaluación</h2>
     <p class="lead">Un test rápido generado al azar desde el contenido de la guía. No se guarda nada: respondes, ves tu nota y a otra cosa. Si has marcado palabras, verbos o kanji con «Seleccionar», puedes examinarte solo de eso.</p>
     <div class="quiz-config" id="quizCfg">
       <div class="qrow">
@@ -297,13 +302,14 @@
       <div class="qrow"><span class="qlabel">Adjetivos</span><select id="quizAdjMode" aria-label="Modo de adjetivos"><option value="mixto">Mixto</option><option value="traduccion">Traducción</option><option value="sinonimos">Sinónimos y afines</option><option value="antonimos">Antónimos</option><option value="conjugaciones">Conjugaciones</option></select></div>
       <div class="qrow">
         <span class="qlabel">Preguntas</span>
-        <select id="quizN"><option>5</option><option selected>10</option><option>20</option></select>
+        <select id="quizN" aria-label="Número de preguntas"><option>5</option><option selected>10</option><option>20</option></select>
       </div>
       <button class="btn" id="quizStart">Empezar</button>
     </div>
-    <div id="quizBox" style="margin-top:18px"></div>
+    <div id="quizBox" aria-live="polite" style="margin-top:18px"></div>
   </section>
 </main>
+<button id="backTop" hidden aria-label="Volver arriba" title="Volver arriba">↑</button>
 
 <!-- barra de exportación: aparece al entrar en modo selección o si hay algo marcado -->
 <div class="selbar" id="selBar" hidden>

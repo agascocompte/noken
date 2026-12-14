@@ -137,7 +137,12 @@
     const vistas = Object.keys(db.vistas).length;
     const nf = nFallos();
     $("#exView").innerHTML = `
-      <h2>Exámenes</h2>
+      <h2 data-mark="験">Exámenes</h2>
+      <div class="metrics">
+        <div><strong>${db.hechos.length}</strong>En el historial</div>
+        <div><strong>${vistas}</strong>Preguntas vistas</div>
+        <div><strong>${nf}</strong>Fallos pendientes</div>
+      </div>
       <p class="lead">Exámenes del estilo del N5, con sus <b>もんだい</b>, su reloj y su corrección. Cada examen nuevo
       se genera en el momento y evita lo que ya te ha salido: no se repite nada hasta que se gasta todo lo que hay.
       Las preguntas salen del vocabulario, los kanji y la gramática de esta guía: no son exámenes oficiales, pero
@@ -159,9 +164,10 @@
           <td>${fecha(h.ts)}</td>
           <td><span class="extipo ${h.tipo}">${ETIQUETA[h.tipo] || ""}</span> ${esc(tituloDe(h))}
             ${h.restantes?.length ? `<div class="exseguir">${botonesSeguir(h)}</div>` : ""}</td>
-          <td class="num"><b>${h.aciertos}/${h.total}</b> <span class="muted">${pct(h.aciertos / h.total)}</span></td>
+          <td class="num"><b>${h.aciertos}/${h.total}</b> <span class="muted">${pct(h.aciertos / h.total)}</span>
+            <progress value="${h.aciertos}" max="${h.total}" aria-label="Aciertos"></progress></td>
           <td class="num muted">${mmss(h.segundos || 0)}</td>
-          <td class="num">${h.falladas || h.desglose ? "Ver →" : ""}</td></tr>`).join("")}</tbody>
+          <td class="num">${h.falladas || h.desglose ? '<button class="btn secondary">Ver →</button>' : ""}</td></tr>`).join("")}</tbody>
       </table></div>` : ""}`;
   }
 
@@ -355,6 +361,7 @@
         <button class="btn secondary" id="exFin">Terminar bloque</button>
       </div>
 
+      <progress aria-label="Preguntas respondidas en el bloque" value="${items.filter(x => respuestas.has(x.ref)).length}" max="${items.length}"></progress>
       ${pausado ? `<div class="expausa">Examen en pausa. El reloj está parado.</div>` : `
       <div class="exitem">
         ${primeraDelProblema ? `<div class="exprob">
@@ -472,6 +479,7 @@
       <div class="exresultado">
         ${recien ? "" : `<button class="btn secondary" id="exVolver">← Exámenes</button>`}
         <h2>${esc(tituloDe(h))}</h2>
+        <progress value="${h.aciertos}" max="${h.total}" aria-label="Aciertos"></progress>
         <div class="exnotagrande">${h.aciertos} <span class="muted">/ ${h.total}</span></div>
         <p class="lead">${pct(h.aciertos / h.total)} · ${mmss(h.segundos || 0)} · ${fecha(h.ts)}
           ${recien ? (h.aciertos / h.total >= 0.6 ? "— por ahí va la cosa." : "— a seguir dándole.") : ""}</p>
@@ -489,9 +497,9 @@
             <div class="muted">もんだい${n}${db.fallos[it.clave] ? "" : ` · <span class="ok">ya acertada después</span>`}</div>
             ${pasaje(it)}
             ${it.guion ? guion(it, k) : `<p class="jp">${cuerpo(it)}</p>`}
-            <p><span class="ok jp">${it.correcta + 1}. ${jp(it.opciones[it.correcta])}</span>
+            <p class="review-answers"><span class="ok jp">Correcta · ${it.correcta + 1}. ${jp(it.opciones[it.correcta])}</span>
               ${tuya === undefined || tuya === null ? `<span class="muted"> · en blanco</span>`
-                : `<span class="mal jp"> · tú: ${tuya + 1}. ${jp(it.opciones[tuya])}</span>`}</p>
+                : `<span class="mal jp">Tu respuesta · ${tuya + 1}. ${jp(it.opciones[tuya])}</span>`}</p>
             ${it.tipo === "orden" ? `<p class="muted jp">Orden: ${jp(it.orden.join(" / "))}</p>` : ""}
             ${it.nota ? `<p class="muted">${N5.rubyEsc(it.nota)}</p>` : ""}
             ${it.traduccion ? `<p class="muted">«${esc(it.traduccion)}»</p>` : ""}
@@ -577,7 +585,6 @@
         }
       });
       migra();
-      pintaInicio();
     },
     // Al irse a otra pestaña el reloj se para y el examen queda guardado; al
     // volver, el catálogo ofrece seguir donde lo dejaste.

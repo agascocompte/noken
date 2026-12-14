@@ -70,7 +70,9 @@
     $("#gViewSeg .seg-tema").classList.toggle("on", vista === "tema");
     if (vista === "leccion") {
       $("#gSubnav").innerHTML =
-        `<button class="btn" id="gOpenAll">Abrir todas</button>
+        `<select id="jumpLesson" aria-label="Ir a la lección"><option value="">Ir a la lección…</option>
+          ${N5.data.grammar.map(l => `<option value="${l.leccion}">${l.leccion} · ${esc(N5.sinFurigana(l.titulo))}</option>`).join("")}</select>
+        <button class="btn" id="gOpenAll">Abrir todas</button>
         <button class="btn secondary" id="gCloseAll">Cerrar todas</button>`;
     } else {
       $("#gSubnav").innerHTML =
@@ -91,6 +93,7 @@
     const det = $("#gl" + n);
     if (!det) return;
     det.open = true;
+    N5.rememberLesson(n);
     det.scrollIntoView?.({ block: "start", behavior: "auto" });
     if (destacar != null) {
       const p = det.querySelectorAll(".gpoint")[destacar];
@@ -106,6 +109,9 @@
         const b = e.target.closest("button"); if (!b) return;
         N5.go(b.classList.contains("seg-tema") ? "#/gramatica/tema/" + temaActivo : "#/gramatica");
       });
+      $("#gSubnav").addEventListener("change", e => {
+        if (e.target.id === "jumpLesson" && e.target.value) N5.go("#/gramatica/l" + e.target.value);
+      });
       $("#gSubnav").addEventListener("click", e => {
         const b = e.target.closest("button"); if (!b) return;
         if (b.dataset.tema) return N5.go("#/gramatica/tema/" + b.dataset.tema);
@@ -114,6 +120,8 @@
       });
       // los tags bajo cada punto también navegan a su tema
       $("#gList").addEventListener("click", e => {
+        const lesson = e.target.closest("details.lesson-block > summary")?.parentElement;
+        if (lesson && !lesson.open) N5.rememberLesson(+lesson.id.slice(2));
         const b = e.target.closest(".gtags button");
         if (b) N5.go("#/gramatica/tema/" + b.dataset.tema);
       });

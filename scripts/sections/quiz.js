@@ -163,6 +163,12 @@
     idx = 0; aciertos = 0; falladas = []; respondida = false;
     // con una selección pequeña puede no haber material para las n pedidas
     faltan = n - preguntas.length;
+    if (!preguntas.length) {
+      $("#quizBox").textContent = "No hay preguntas para esta combinación. Prueba otro modo o amplía la selección.";
+      return;
+    }
+    $("#quizCfg").hidden = true;
+    window.scrollTo(0, 0);
     pinta();
   }
 
@@ -173,9 +179,11 @@
     box.innerHTML = `<div class="quiz-card">
       <div class="quiz-progress">Pregunta ${idx + 1} de ${preguntas.length}${
         faltan > 0 ? ` · pediste ${preguntas.length + faltan}, pero con lo marcado no da para más` : ""}</div>
+      <progress value="${idx}" max="${preguntas.length}" aria-label="Preguntas respondidas"></progress>
       <p class="quiz-q jp">${p.q}</p>
       <div class="qopts">${p.opciones.map(o => `<button class="qopt jp" data-v="${esc(o)}">${rubyEsc(o)}</button>`).join("")}</div>
-      <button class="btn quiz-next" id="quizNext" hidden>Siguiente</button>
+      <button class="btn quiz-next" id="quizNext" hidden>${idx + 1 === preguntas.length ? "Ver resultado" : "Siguiente →"}</button>
+      <button class="btn secondary" id="quizExit">Salir del test</button>
     </div>`;
     respondida = false;
   }
@@ -183,6 +191,8 @@
   function pintaResultado() {
     const box = $("#quizBox");
     box.innerHTML = `<div class="quiz-card quiz-result">
+      <div class="eyebrow">Resultado · ${Math.round(100 * aciertos / preguntas.length)} % de aciertos</div>
+      <progress value="${aciertos}" max="${preguntas.length}" aria-label="Aciertos"></progress>
       <div class="score">${aciertos} / ${preguntas.length}</div>
       <p class="muted">${aciertos === preguntas.length ? "Perfecto. 素晴らしい！" : "Las que fallaste, con su respuesta:"}</p>
       ${falladas.length ? `<div class="quiz-review">${falladas.map(f =>
@@ -206,11 +216,17 @@
     init() {
       $("#quizStart").addEventListener("click", empezar);
       $("#quizBox").addEventListener("click", e => {
-        if (e.target.id === "quizAgain") { $("#quizBox").innerHTML = ""; return; }
-        if (e.target.id === "quizNext") { idx++; pinta(); return; }
+        if (["quizAgain", "quizExit"].includes(e.target.id)) {
+          $("#quizBox").innerHTML = "";
+          $("#quizCfg").hidden = false;
+          window.scrollTo(0, 0);
+          return;
+        }
+        if (e.target.id === "quizNext") { idx++; pinta(); window.scrollTo(0, 0); return; }
         const b = e.target.closest(".qopt");
         if (!b || respondida) return;
         respondida = true;
+        $("#quizBox progress").value = idx + 1;
         const p = preguntas[idx];
         const ok = b.dataset.v === p.correcta;
         if (ok) aciertos++; else falladas.push(p);
@@ -221,7 +237,8 @@
         }
         if (p.nota) { const note=document.createElement("p"); note.className="muted"; note.textContent=p.nota; $("#quizNext").before(note); }
         $("#quizNext").hidden = false;
-        $("#quizNext").focus();
+        $("#quizNext").focus({ preventScroll: true });
+        $("#quizNext").scrollIntoView({ block: "nearest" });
       });
     }
   });
