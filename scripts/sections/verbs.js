@@ -18,7 +18,8 @@
   function render() {
     const q = normQuery($("#vbSearch").value);
 
-    const delFiltro = N5.data.verbs.filter(v =>
+    const lesson=Number($("#verbLesson")?.value);
+    const delFiltro = N5.data.verbs.filter(v => (!lesson || v.lecciones.includes(lesson)) &&
       (group === "all" || String(v.grupo) === group) && cuadra(v));
     const finales = N5.rankea(delFiltro, q,
       v => [v.kana, v.kanji, v.masu, v.te, v.ta, v.nai], v => v.es);
@@ -34,7 +35,8 @@
         `<td class="num">${v.grupo === 3 ? "III" : v.grupo === 2 ? "II" : "I"}</td>` +
         `<td class="jpcell">${cell(v, "masu")}</td><td class="jpcell">${cell(v, "te")}</td>` +
         `<td class="jpcell">${cell(v, "ta")}</td><td class="jpcell">${cell(v, "nai")}</td>` +
-        `<td>${esc(v.es)}${ej}</td></tr>`;
+        `<td>${esc(v.es)}${ej}${v.potencial ? `<details class="forms"><summary>Más formas</summary>
+          ${["potencial","volitivo","condicional","pasiva","causativa"].map(k=>`<div>${k} <b lang="ja">${esc(v[k])}</b></div>`).join("")}</details>` : ""}</td></tr>`;
     }
     $("#vbTable tbody").innerHTML = rows || `<tr><td colspan="${$$("#vbTable thead th").length}" class="muted" style="text-align:center;padding:24px">Sin resultados</td></tr>`;
     $("#vbCount").textContent = n + " verbos";
@@ -54,6 +56,15 @@
           .map(([p, n]) => `<button data-p="${esc(p)}" class="jp">〜${esc(p)} <span class="muted">${n}</span></button>`).join("") +
         (sinParticula ? `<button data-p="sin">Sin partícula <span class="muted">${sinParticula}</span></button>` : "");
 
+      if(N5.level==="n4"){
+        const lesson=document.createElement("select");
+        lesson.id="verbLesson";
+        lesson.setAttribute("aria-label","Lección de verbos");
+        lesson.add(new Option("Todas las lecciones",""));
+        for(const l of N5.data.grammar) lesson.add(new Option("Lección "+l.leccion,l.leccion));
+        lesson.onchange=render;
+        $("#vbSearch").after(lesson);
+      }
       $("#vbSearch").addEventListener("input", render);
       $("#vbGroups").addEventListener("click", e => {
         const b = e.target.closest("button"); if (!b) return;
@@ -70,7 +81,8 @@
       render();
     },
     onRoute({ params }) {
-      if (params.has("q") || params.has("particula")) {
+      if (params.has("q") || params.has("particula") || params.has("leccion")) {
+        if($("#verbLesson")) $("#verbLesson").value=params.get("leccion") || "";
         group = "all";
         $("#vbSearch").value = "";
         $$("#vbGroups button").forEach(x => x.classList.toggle("on", x.dataset.g === group));
@@ -80,7 +92,7 @@
         $$("#vbParticles button").forEach(x => x.classList.toggle("on", x.dataset.p === part));
       }
       if (params.has("q")) $("#vbSearch").value = params.get("q");
-      if (params.has("q") || params.has("particula")) render();
+      if (params.has("q") || params.has("particula") || params.has("leccion")) render();
     }
   });
 })();

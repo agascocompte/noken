@@ -13,8 +13,8 @@
 
 (() => {
   const { $, esc } = N5;
-  const CLAVE = "n5-examenes-v2";
-  const ANTIGUA = "n5-examenes";          // los 50 exámenes fijos de antes
+  const CLAVE = N5.storageKey("examenes-v2");
+  const ANTIGUA = N5.storageKey("examenes");          // los 50 exámenes fijos de antes
   const DETALLE = 100;                    // exámenes que guardan sus falladas
 
   // ------------------------------------------------------------- almacén
@@ -32,7 +32,7 @@
   // Las notas de los antiguos «Examen 1…50» pasan al historial, y sus preguntas
   // cuentan como vistas para que el generador no te las vuelva a poner pronto.
   function migra() {
-    if (db.migrado) return;
+    if (N5.level === "n4" || db.migrado) return;
     db.migrado = true;
     let viejo = {};
     try { viejo = JSON.parse(localStorage.getItem(ANTIGUA) || "{}"); } catch { /* nada */ }
@@ -96,7 +96,7 @@
   // ------------------------------------------------------- examen a medias
   // Cambiar de pestaña —o recargar sin querer— no puede costarte el examen: se
   // guarda por dónde ibas y el reloj se queda parado hasta que vuelvas.
-  const CURSO = "n5-examen-curso-v2";
+  const CURSO = N5.storageKey("examen-curso-v2");
   function guardaCurso() {
     if (vista !== "test") return;
     try {
@@ -136,6 +136,7 @@
     vista = "inicio";
     const vistas = Object.keys(db.vistas).length;
     const nf = nFallos();
+    const [v,g,a] = N5.examen.PLAN;
     $("#exView").innerHTML = `
       <h2 data-mark="験">Exámenes</h2>
       <div class="metrics">
@@ -143,12 +144,9 @@
         <div><strong>${vistas}</strong>Preguntas vistas</div>
         <div><strong>${nf}</strong>Fallos pendientes</div>
       </div>
-      <p class="lead">Exámenes del estilo del N5, con sus <b>もんだい</b>, su reloj y su corrección. Cada examen nuevo
-      se genera en el momento y evita lo que ya te ha salido: no se repite nada hasta que se gasta todo lo que hay.
-      Las preguntas salen del vocabulario, los kanji y la gramática de esta guía: no son exámenes oficiales, pero
-      siguen su formato.</p>
-      <div class="exaviso">Tres bloques: <b>文字・語彙</b> (20 min), <b>文法・読解</b> (40 min) y <b>聴解</b>
-      (30 min), que lee la voz japonesa del navegador. En 聴解 las opciones que en el examen son dibujos van
+      <p class="lead">Simulacros de ${N5.levelName} con tiempo y corrección. Se da prioridad a las preguntas que aún no has visto. Algunos textos y diálogos pueden repetirse. El resultado indica tus aciertos en la práctica, sin equivalencia directa con la puntuación oficial.</p>
+      <div class="exaviso">Tres bloques: <b>文字・語彙</b> (${v.minutos} min), <b>文法・読解</b> (${g.minutos} min) y <b>聴解</b>
+      (${a.minutos} min), que lee la voz japonesa del navegador. En 聴解 las opciones que en el examen son dibujos van
       escritas.</div>
       ${avisoCurso()}
       <div class="exbotones exprincipal">
@@ -186,7 +184,7 @@
 
   // ------------------------------------------------------ exámenes nuevos
   function nuevo() {
-    const semilla = "n5-" + Date.now().toString(36);
+    const semilla = N5.level + "-" + Date.now().toString(36);
     // lo que espera en bloques pendientes del historial cuenta como visto, para
     // no ponértelo ahora y que luego te salga repetido al continuar aquel examen
     const vistas = { ...db.vistas };

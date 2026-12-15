@@ -12,7 +12,10 @@
   const { $, $$, esc, normQuery } = N5;
   let nivel = "todos";   // "todos" | "seguro" | "posible" | "resto"
 
-  const NIVELES = {
+  const NIVELES = N5.level === "n4" ? {
+    todos:{etiqueta:"Todos",cuadra:()=>true},
+    ...Object.fromEntries([...new Set(N5.data.kanji.map(k=>k.tema))].map(tema=>[tema,{etiqueta:tema,cuadra:k=>k.tema===tema}]))
+  } : {
     todos:   { etiqueta: "Todos",       cuadra: () => true },
     seguro:  { etiqueta: "N5 seguros",  cuadra: k => k.n5 === "seguro" },
     posible: { etiqueta: "N5 posibles", cuadra: k => k.n5 === "posible" },

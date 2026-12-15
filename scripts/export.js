@@ -8,7 +8,7 @@
 
 (() => {
   const { $, $$, esc } = N5;
-  const CLAVE = "n5-seleccion";
+  const CLAVE = N5.storageKey("seleccion");
 
   // ---------- selección (persiste entre secciones y entre visitas) ----------
   let sel = new Set();

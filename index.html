@@ -6,6 +6,7 @@
 <title>Nōken 5 — Guía de estudio</title>
 <link rel="stylesheet" href="styles/main.css">
 <link rel="stylesheet" href="styles/study.css">
+<link rel="stylesheet" href="styles/levels.css">
 </head>
 <body>
 
@@ -14,7 +15,7 @@
 
     <button id="menuToggle" aria-controls="tabs" aria-expanded="false" aria-label="Abrir navegación">☰</button>
     <a class="wordmark" href="#/inicio"><span lang="ja">日</span>Nōken <small>N5</small></a>
-    <span class="brand-sub">Mi espacio de estudio</span>
+    <select id="level" aria-label="Nivel de estudio"><option value="n5">N5 · I</option><option value="n4">N4 · II</option></select>
     <div class="gsearch">
       <input id="gSearch" type="search" placeholder="Buscar en la guía…" aria-label="Búsqueda global" autocomplete="off">
       <span class="slash">/</span>
@@ -254,8 +255,14 @@
   <!-- ========== Referencia ========== -->
   <section class="panel" id="p-referencia">
     <h2 data-mark="参">Referencia rápida</h2>
-    <p class="lead">Las chuletas que hay que saberse de memoria para el examen.</p>
-    <div class="toolbar"><select id="refJump" aria-label="Ir a una ficha"></select></div>
+    <p class="lead">Busca por tema o por el contenido de las tablas. Activa el repaso completo para ver todas las fichas que coincidan.</p>
+    <div class="toolbar">
+      <input id="refFilter" type="search" aria-label="Buscar fichas" placeholder="Buscar fichas, por ejemplo つ o familia">
+      <label class="hide-es"><input type="checkbox" id="refAll"> Repaso completo</label>
+      <span class="count" id="refCount" aria-live="polite"></span>
+    </div>
+    <select id="refMobile" aria-label="Elegir ficha"></select>
+    <div id="refIndex" class="chips" aria-label="Fichas de referencia"></div>
     <div class="refgrid" id="refGrid"></div>
   </section>
 
@@ -279,6 +286,11 @@
     <h2 data-mark="試">Autoevaluación</h2>
     <p class="lead">Un test rápido generado al azar desde el contenido de la guía. No se guarda nada: respondes, ves tu nota y a otra cosa. Si has marcado palabras, verbos o kanji con «Seleccionar», puedes examinarte solo de eso.</p>
     <div class="quiz-config" id="quizCfg">
+      <div class="qrow" id="lessonScope" hidden>
+        <label for="quizLesson" class="qlabel">Lección</label>
+        <select id="quizLesson"><option value="">Todas las lecciones</option></select>
+        <small class="muted">Al elegir una lección puedes practicar sus palabras, verbos y gramática.</small>
+      </div>
       <div class="qrow">
         <span class="qlabel">Contenido</span>
         <label class="qcheck"><input type="checkbox" class="qtipo" value="vocabulario" checked> Vocabulario</label>
@@ -345,8 +357,16 @@
 <script defer src="data/drills.js"></script>
 <script defer src="data/examenes.js"></script>
 <script defer src="data/kana.js"></script>
+<script defer src="scripts/level.js"></script>
+<script defer src="data/n4/grammar.js"></script>
+<script defer src="data/n4/vocab.js"></script>
+<script defer src="data/n4/verbs.js"></script>
+<script defer src="data/n4/cards.js"></script>
+<script defer src="data/n4/reference.js"></script>
 <!-- secciones -->
 <script defer src="scripts/examen.js"></script>
+<script defer src="data/n4/exam.js"></script>
+<script defer src="scripts/examen-n4.js"></script>
 <script defer src="scripts/escucha.js"></script>
 <script defer src="scripts/sections/home.js"></script>
 <script defer src="scripts/sections/vocab.js"></script>

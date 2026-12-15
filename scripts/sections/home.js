@@ -2,7 +2,7 @@
 
 (() => {
   const { $, esc, data } = N5;
-  const key = "n5-lecciones-consultadas";
+  const key = N5.storageKey("lecciones-consultadas");
   const lessons = data.grammar.map(l => l.leccion);
   let history = [];
   try {
@@ -24,7 +24,7 @@
     ).join("");
     const today = new Date();
     const day = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000;
-    const pool = data.kanji.filter(k => k.n5 === "seguro");
+    const pool = N5.level === "n4" ? data.kanji : data.kanji.filter(k => k.n5 === "seguro");
     const k = pool[day % pool.length];
     $("#daily").href = "#/kanji?q=" + encodeURIComponent(k.kanji);
     $("#daily").innerHTML = `<span class="eyebrow">Kanji del día ↗</span>

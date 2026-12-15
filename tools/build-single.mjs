@@ -16,6 +16,11 @@ html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g,
 html = html.replace(/<script defer src="([^"]+)"><\/script>/g,
   (_, src) => "<script>\n" + readFileSync(join(root, src), "utf8") + "</script>");
 
+// Vista local con documento completo y N4 seleccionado de inicio.
+mkdirSync(join(root, "dist"), { recursive: true });
+writeFileSync(join(root, "dist", "noken4.html"),
+  html.replace('<html lang="es">','<html lang="es" data-default-level="n4">'));
+
 // El visor de Artifacts envuelve el archivo en su propio esqueleto html/head/body,
 // así que la versión single-file va sin doctype ni etiquetas de documento.
 html = html
@@ -23,6 +28,5 @@ html = html
   .replace(/<\/head>\s*<body>\s*/i, "")
   .replace(/<\/body>\s*<\/html>\s*$/i, "");
 
-mkdirSync(join(root, "dist"), { recursive: true });
 writeFileSync(join(root, "dist", "noken5.html"), html);
 console.log("dist/noken5.html generado:", (html.length / 1024).toFixed(0), "KB");

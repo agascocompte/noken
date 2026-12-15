@@ -1,0 +1,56 @@
+#level{font:600 14px var(--font-ui);color:var(--accent);border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px;cursor:pointer}
+[data-level=n4] .cover{background:linear-gradient(115deg,#27334a,#354c69 60%,#bc9084)}
+[data-level=n4] .resume{background:#ffcfb4}
+[data-level=n4] .copy .eyebrow{color:#ffcfb4}
+[data-level=n4] .brand-row .wordmark span{background:#ffd4b9;color:#27334a}
+[data-level=n4] .forms{font:14px var(--font-ui);margin-top:8px}
+.forms summary{cursor:pointer;color:var(--accent)}
+.forms div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;flex-wrap:wrap}
+#refIndex{margin-bottom:20px;display:flex;gap:7px;flex-wrap:wrap}
+#refGrid{scroll-margin-top:calc(var(--header-height) + 10px)}
+#refGrid .refcard.ancha .tablewrap{max-width:100%}
+#refGrid .refcard table td{overflow-wrap:normal}
+#refGrid .refcard table:not(.kanatable) td:first-child{color:var(--accent);font-weight:600}
+@media(min-width:1081px){
+  [data-level=n4] nav.tabs,[data-level=n4] .wordmark{background:#22344d}
+  [data-level=n4] nav.tabs button.active,[data-level=n4] nav.tabs button:hover{background:#405777}
+  [data-level=n4] nav.tabs button .k{color:#ffd4b9}
+}
+@media(max-width:760px){
+  .wordmark small{display:none}
+  #level{font-size:13px;padding:6px;max-width:83px}
+  .wordmark{font-size:18px}
+  .gsearch{flex-basis:60%}
+  #refIndex{max-height:180px;overflow:auto;padding:3px}
+  #refGrid .refcard table td{padding:9px 7px;font-size:14px}
+  #refGrid .refcard .kanatable td{padding:7px 3px}
+}
+@media(max-width:380px){
+  .wordmark{font-size:0;gap:0}
+  .wordmark span{font-size:18px}
+  .brand-row{gap:4px;padding-inline:8px}
+  #selBtn{font-size:11px;padding-inline:4px}
+}
+.gsearch input[type=search]{min-width:0}
+#refGrid table td{word-break:normal}
+#refGrid .refcard[data-group="N4"] td{white-space:normal;min-width:85px}
+#refGrid .refcard[data-group="N4"] td:first-child{min-width:110px}
+#refGrid .refcard[data-group="N4"] td:last-child{min-width:130px}
+#refMobile{display:none}
+.lesson-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.lesson-links a{border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-decoration:none;background:var(--accent-soft);font-weight:600;font-size:14px}
+@media(max-width:760px){
+  #refIndex{display:none}
+  #refMobile{display:block;width:100%;margin-bottom:14px}
+  .gsearch{flex-basis:50%}
+
+  #refGrid .refcard[data-group="N4"] .tablewrap{border:0;overflow:visible}
+  #refGrid .refcard[data-group="N4"] table,
+  #refGrid .refcard[data-group="N4"] tbody{display:block}
+  #refGrid .refcard[data-group="N4"] thead{position:absolute;clip-path:inset(100%);height:1px;overflow:hidden}
+  #refGrid .refcard[data-group="N4"] tr{display:grid;gap:3px;padding:11px 0;border-bottom:1px solid var(--line)}
+  #refGrid .refcard[data-group="N4"] tr td{min-width:0;padding:4px 8px;border:0;font-size:15px;word-break:normal;overflow-wrap:anywhere}
+  #refGrid .refcard[data-group="N4"] tr td:first-child{border-radius:8px;background:var(--accent-soft)}
+  #refGrid .refcard[data-group="N4"] .labelled td{display:grid;grid-template-columns:37% 1fr;gap:8px}
+  .labelled td::before{content:attr(data-label);font-size:13px;color:var(--ink2);font-weight:400}
+}

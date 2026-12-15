@@ -54,7 +54,7 @@
         setTimeout(() => match.classList.remove("found"), 2400);
       }
     }
-    document.title = (def.id === "inicio" ? "" : def.titulo + " · ") + "Nōken 5 — Guía de estudio";
+    document.title = (def.id === "inicio" ? "" : def.titulo + " · ") + "Nōken " + N5.level.slice(1) + " — Guía de estudio";
   }
 
   N5.go = hash => {

@@ -1,8 +1,25 @@
 # Nōken — Guía de estudio
 
-Guía de consulta para el JLPT, de momento nivel N5, basada en el Minna no
-Nihongo I (lecciones 1–25). Web estática, sin dependencias ni build: se abre
-con doble clic en `index.html` y se despliega tal cual en GitHub Pages.
+Guía de estudio para N5 (lecciones 1–25) y N4 (26–50). Abre `index.html`
+y cambia de nivel en la cabecera. Los enlaces anteriores conservan N5.
+El parámetro `?nivel=n4` va antes de la ruta, por ejemplo
+`index.html?nivel=n4#/gramatica/l36`. El progreso se guarda por nivel en el navegador.
+
+### Contenido de N4
+
+La secuencia sigue el índice de Minna no Nihongo 初級 II, segunda edición.
+Es una guía independiente en español con ejemplos propios, selección de léxico
+y material de repaso. La correspondencia de todas las palabras con su lección
+de primera aparición está pendiente de cotejo con el volumen de traducción.
+Los simulacros tienen 92 preguntas originales por intento con tiempos de
+25, 55 y 35 minutos. Las lecturas, la selección de kanji y el porcentaje
+de aciertos son orientativos. La audición usa la voz japonesa del navegador.
+
+- `data/n4/` contiene las fichas y los bancos de preguntas.
+- `scripts/level.js` configura el nivel y las claves de almacenamiento.
+- `scripts/examen-n4.js` construye los simulacros.
+- Ejecuta `node tools/check.mjs` y `node tools/check-n4.mjs` para validar ambos niveles.
+- `node tools/build-single.mjs` genera también `dist/noken4.html` para probar N4 sin servidor.
 
 **Web**: https://agascocompte.github.io/noken/
 

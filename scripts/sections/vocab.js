@@ -35,14 +35,14 @@
     const les = $("#vLesson").value;
     const palabras = N5.data.vocab.filter(w => les.startsWith("f:")
       ? w.fuente === les.slice(2)
-      : les === "all" || (!w.fuente && String(w.leccion) === les));
+      : les === "all" || (!w.fuente && (w.lecciones || [w.leccion]).includes(+les)));
     // En el libro los verbos encabezan la lista de cada lección; con «todas» irían
     // 153 seguidos al principio, así que ahí van detrás.
     const verbos = verbosDe(les);
     const porLeccion = les === "all" ? palabras.concat(verbos) : verbos.concat(palabras);
 
     // El filtro de sección solo tiene sentido con contenido del Minna
-    const conSeccion = !les.startsWith("f:");
+    const conSeccion = N5.level !== "n4" && !les.startsWith("f:");
     $("#vSecciones").hidden = !conSeccion;
     if (conSeccion) {
       const minna = porLeccion.filter(w => !w.fuente);
@@ -57,9 +57,10 @@
     let rows = "", n = 0;
     for (const w of finales) {
       n++;
+      const origin = les === "all" ? w.leccion : les;
       const origen = w.fuente
         ? N5.fuenteHTML(w, `#/vocabulario?leccion=f:${w.fuente}`)
-        : `<a href="#/vocabulario?leccion=${w.leccion}" class="muted" style="text-decoration:none">${w.leccion}</a>` +
+        : `<a href="#/vocabulario?leccion=${origin}" class="muted" style="text-decoration:none">${origin}</a>` +
           (esRef(w) ? ` <a href="#/vocabulario?leccion=${w.leccion}&seccion=referencia" class="reftag" title="De la hoja de referencia de la lección ${w.leccion}">ref</a>` : "");
       const marca = w.verbo
         ? ` <a href="#/verbos?q=${encodeURIComponent(w.verbo.kana)}" class="verbotag" title="Verbo: ver todas sus formas">動</a>` : "";

@@ -8,7 +8,7 @@
   const { $, $$, esc, ruby, rubyEsc } = N5;
 
   // Nombres visibles de las etiquetas (el orden define el orden de los chips).
-  const TEMAS = {
+  const TEMAS = N5.level === "n4" ? Object.fromEntries(Object.entries(N5.topics).map(([k,v])=>[k,v.label])) : {
     "particulas": "Partículas",
     "forma-masu": "Forma ます",
     "forma-te": "Forma て",
@@ -34,7 +34,7 @@
   };
 
   let vista = "leccion";       // "leccion" | "tema"
-  let temaActivo = "particulas";
+  let temaActivo = Object.keys(TEMAS)[0];
 
   const puntoHTML = (p, extra = "") => `
     <div class="gpoint">
@@ -48,7 +48,13 @@
     $("#gList").innerHTML = N5.data.grammar.map(L => `
       <details class="lesson-block" id="gl${L.leccion}">
         <summary><span class="lnum">第${L.leccion}課</span><span class="ltitle">${rubyEsc(L.titulo)}</span></summary>
-        <div class="lesson-body">${L.puntos.map(p => puntoHTML(p)).join("")}</div>
+        <div class="lesson-body">
+          ${N5.level==="n4"?`<div class="lesson-links">
+            <a href="#/vocabulario?leccion=${L.leccion}">Vocabulario</a>
+            <a href="#/verbos?leccion=${L.leccion}">Verbos</a>
+            <a href="#/ejercicios?leccion=${L.leccion}">Ejercicios</a>
+            <a href="#/test?leccion=${L.leccion}">Test de la lección</a>
+          </div>`:""}${L.puntos.map(p => puntoHTML(p)).join("")}</div>
       </details>`).join("");
   }
 

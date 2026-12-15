@@ -21,7 +21,7 @@
         <span class="drill-num">${String(++n).padStart(2, "0")}</span><span class="etag">${esc(d.tema)}</span>
         <p class="eq jp">${ruby(d.pregunta)}</p>
         <button class="toggle" aria-expanded="false" type="button">Ver respuesta</button>
-        <div class="ans"><div class="a jp">${rubyEsc(d.respuesta)}</div><div class="why">${ruby(d.explicacion)}</div></div>
+        <div class="ans"><div class="a jp">${rubyEsc(d.respuesta)}</div>${d.jp ? `<p lang="ja">${rubyEsc(d.jp)}</p>` : ""}<div class="why">${ruby(d.explicacion)}</div></div>
       </div>`;
     }
     $("#dList").innerHTML = html;
@@ -30,6 +30,12 @@
 
   N5.registerSection({
     id: "ejercicios", titulo: "Ejercicios",
+    onRoute({params}) {
+      if(N5.level!=="n4")return;
+      const n=Number(params.get("leccion"));
+      const button=$("#dTags button[data-tema='L"+n+"']");
+      if(button)button.click();
+    },
     init() {
       const temas = [...new Set(N5.data.drills.map(d => d.tema))];
       $("#dTags").innerHTML = `<button data-tema="all" class="on">Todos</button>` +

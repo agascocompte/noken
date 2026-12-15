@@ -51,7 +51,7 @@
   function qKanji(origen, todo, dir) {
     const k = sample(origen, 1)[0];
     if (dir === "es-ja") {
-      const distr = distractores(origen, todo, 3, x => x.kanji, k.kanji);
+      const distr = distractores(origen.filter(x=>x.significado!==k.significado), todo.filter(x=>x.significado!==k.significado), 3, x => x.kanji, k.kanji);
       return { q: `¿Qué kanji es «${esc(k.significado)}»?`, opciones: shuffle([k.kanji, ...distr]), correcta: k.kanji };
     }
     // en «al azar» se cuelan también preguntas de lectura kun
@@ -63,29 +63,36 @@
     return { q: `¿Cuál es la lectura kun de 「${k.kanji}」 (${esc(k.significado)})?`, opciones: shuffle([k.kun, ...distr]), correcta: k.kun };
   }
 
+  const particleExample = x => x.particula.startsWith("〜") && !x.particula.includes("／") &&
+    x.ejemplo && (N5.level!=="n4" || x.ejemplo.split("。")[0].endsWith(x.particula.slice(1)+x.masu));
+
   function qVerbo(origen, todo, dir) {
     const v = sample(origen, 1)[0];
     if (dir === "ja-es") {
-      const distr = distractores(origen, todo, 3, x => x.es, v.es);
-      return { q: `¿Qué significa 「${esc(v.masu)}」?`, opciones: shuffle([v.es, ...distr]), correcta: v.es };
+      const distr = distractores(origen.filter(x=>x.masu!==v.masu), todo.filter(x=>x.masu!==v.masu), 3, x => x.es, v.es);
+      return { q: `¿Qué significa 「${esc(v.masu)}${N5.level==="n4" && N5.masuKanji(v) ? "（"+esc(N5.masuKanji(v))+"）":""}」?`, opciones: shuffle([v.es, ...distr]), correcta: v.es };
     }
     if (dir === "es-ja") {
       const distr = distractores(origen, todo, 3, x => x.masu, v.masu);
       return { q: `¿Cómo se dice «${esc(v.es)}»?`, opciones: shuffle([v.masu, ...distr]), correcta: v.masu };
     }
-    if (Math.random() < 0.6) {   // conjugación
-      const forma = sample(["te", "ta", "nai"], 1)[0];
-      const nombre = { te: "て", ta: "た", nai: "ない" }[forma];
-      const distr = distractores(origen, todo, 3, o => o[forma], v[forma]);
+    if (Math.random() < 0.6 || (N5.level==="n4" && !origen.some(particleExample))) {   // conjugación
+      const forms = ["te","ta","nai"];
+      if (v.volitivo) forms.push("volitivo","condicional","causativa");
+      if (v.potencial && v.potencial!=="—") forms.push("potencial","pasiva");
+      const forma = sample(forms, 1)[0];
+      const nombre = { te: "て", ta: "た", nai: "ない", volitivo:"volitiva", condicional:"condicional", potencial:"potencial", pasiva:"pasiva", causativa:"causativa" }[forma];
+      const eligible = x => x[forma]!=="—";
+      const distr = distractores(origen.filter(eligible), todo.filter(eligible), 3, o => o[forma], v[forma]);
       return { q: `¿Cuál es la forma ${nombre} de 「${esc(v.masu)}」 (${esc(v.es)})?`, opciones: shuffle([v[forma], ...distr]), correcta: v[forma] };
     }
     // partícula regida
-    const con = origen.filter(x => x.particula.startsWith("〜") && !x.particula.includes("／") && x.ejemplo);
+    const con = origen.filter(particleExample);
     const v2 = sample(con, 1)[0] || v;
     const p = v2.particula.replace("〜", "");
     const distr = ["を", "に", "で", "が", "へ", "と"].filter(x => x !== p);
     return {
-      q: `¿Qué partícula pide 「${esc(v2.kana)}${v2.kanji ? "（" + v2.kanji + "）" : ""}」 (${esc(v2.es)})?`,
+      q: N5.level==="n4" ? `Completa el ejemplo de «${esc(v2.es)}» · ${esc(v2.ejemplo.split("。")[0].replace(new RegExp(p+"(?="+v2.masu+"$)"),"（　）"))}` : `¿Qué partícula pide 「${esc(v2.kana)}${v2.kanji ? "（" + v2.kanji + "）" : ""}」 (${esc(v2.es)})?`,
       opciones: shuffle([p, ...sample(distr, 3)]), correcta: p
     };
   }
@@ -142,9 +149,14 @@
     const dir = $("#quizDir").value;
     const todo = TODO;
     // La gramática no se puede marcar, así que queda fuera al filtrar por selección.
-    const origen = soloSel ? { ...N5.seleccion(), gramatica: [] } : todo;
+    const lesson=Number($("#quizLesson").value);
+    const origen = soloSel ? { ...N5.seleccion(), gramatica: [] } : lesson ? {
+      vocabulario:todo.vocabulario.filter(w=>w.lecciones.includes(lesson)),
+      verbos:todo.verbos.filter(v=>v.lecciones.includes(lesson)),
+      gramatica:todo.gramatica.filter(g=>g.tema==="L"+lesson),kanji:[],adjetivos:[]
+    } : todo;
     const tipos = [...N5.$$("#quizCfg input.qtipo:checked")]
-      .map(c => c.value)
+      .filter(c=>!c.disabled).map(c => c.value)
       .filter(t => origen[t].length);
     if (!tipos.length) {
       $("#quizBox").innerHTML = `<p class="muted">${soloSel
@@ -213,7 +225,28 @@
 
   N5.registerSection({
     id: "test", titulo: "Test",
+    onRoute({params}) {
+      if (N5.level!=="n4" || !params.has("leccion") || $("#quizCfg").hidden) return;
+      $("#quizLesson").value=params.get("leccion");
+      $("#quizSel").checked=false;
+      $("#quizLesson").dispatchEvent(new Event("change"));
+      N5.$$("#quizCfg .qtipo").forEach(box=>box.checked=!box.disabled);
+    },
     init() {
+      if(N5.level==="n4"){
+        const lesson=$("#quizLesson"), marked=$("#quizSel");
+        $("#lessonScope").hidden=false;
+        for(const l of N5.data.grammar) lesson.add(new Option(l.leccion+" · "+l.titulo,l.leccion));
+        const update=()=>{
+          if(marked.checked) lesson.value="";
+          N5.$$("#quizCfg .qtipo").forEach(box=>{
+            box.disabled=!!lesson.value && ["kanji","adjetivos"].includes(box.value);
+            box.closest("label").style.display=box.disabled?"none":"";
+          });
+        };
+        lesson.onchange=update;
+        marked.addEventListener("change",update);
+      }
       $("#quizStart").addEventListener("click", empezar);
       $("#quizBox").addEventListener("click", e => {
         if (["quizAgain", "quizExit"].includes(e.target.id)) {
