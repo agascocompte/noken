@@ -3,6 +3,18 @@ N5.level = N5.level || (() => {
   const requested = new URLSearchParams(location.search).get("nivel") || document.documentElement.dataset.defaultLevel;
   return requested === "n4" ? "n4" : "n5";
 })();
+// Las secciones usan un solo nivel. El buscador y los test pueden consultar ambos.
+N5.catalog = { n5: N5.data, n4: { kana: N5.data.kana, reference: N5.data.reference } };
+N5.data = N5.catalog[N5.level];
+N5.openLevel = (level, hash) => {
+  if (level === N5.level) return N5.go(hash);
+  N5.sections.get(document.querySelector(".panel.active")?.id.slice(2))?.onLeave?.();
+  const url = new URL(location.href);
+  if (level === "n4" || document.documentElement.dataset.defaultLevel) url.searchParams.set("nivel",level);
+  else url.searchParams.delete("nivel");
+  url.hash = hash;
+  location.assign(url);
+};
 N5.levelName = N5.level.toUpperCase();
 N5.storageKey = suffix => N5.level + "-" + suffix;
 N5.topic = n => Object.keys(N5.topics).find(k => N5.topics[k].lessons.includes(n));
@@ -21,13 +33,8 @@ N5.topics = {
   if (typeof document === "undefined") return;
   const { $ } = N5, advanced = N5.level === "n4";
   $("#level").value = N5.level;
-  $("#level").onchange = e => {
-    const url = new URL(location.href);
-    if (e.target.value === "n4" || document.documentElement.dataset.defaultLevel) url.searchParams.set("nivel",e.target.value);
-    else url.searchParams.delete("nivel");
-    url.hash = "#/inicio";
-    location.assign(url);
-  };
+  $("#level").onchange = e => N5.openLevel(e.target.value,"#/inicio");
+  window.addEventListener("pageshow", () => { $("#level").value = N5.level; });
   if (!advanced) return;
   document.documentElement.dataset.level = "n4";
   $(".wordmark small").textContent = "N4";

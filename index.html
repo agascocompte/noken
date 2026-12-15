@@ -17,7 +17,7 @@
     <a class="wordmark" href="#/inicio"><span lang="ja">日</span>Nōken <small>N5</small></a>
     <select id="level" aria-label="Nivel de estudio"><option value="n5">N5 · I</option><option value="n4">N4 · II</option></select>
     <div class="gsearch">
-      <input id="gSearch" type="search" placeholder="Buscar en la guía…" aria-label="Búsqueda global" autocomplete="off">
+      <input id="gSearch" type="search" placeholder="Buscar en N5 y N4…" aria-label="Búsqueda global" autocomplete="off">
       <span class="slash">/</span>
       <div class="gresults" id="gResults"></div>
     </div>
@@ -286,6 +286,10 @@
     <h2 data-mark="試">Autoevaluación</h2>
     <p class="lead">Un test rápido generado al azar desde el contenido de la guía. No se guarda nada: respondes, ves tu nota y a otra cosa. Si has marcado palabras, verbos o kanji con «Seleccionar», puedes examinarte solo de eso.</p>
     <div class="quiz-config" id="quizCfg">
+      <div class="qrow">
+        <label class="qlabel" for="quizLevel">Nivel del test</label>
+        <select id="quizLevel"><option value="n5">N5</option><option value="n4">N4</option><option value="all">N5 y N4</option></select>
+      </div>
       <div class="qrow" id="lessonScope" hidden>
         <label for="quizLesson" class="qlabel">Lección</label>
         <select id="quizLesson"><option value="">Todas las lecciones</option></select>

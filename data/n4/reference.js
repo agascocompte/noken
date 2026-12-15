@@ -1,4 +1,4 @@
-if(N5.level==="n4"){
+{
   function table(rows){
     const headers=rows[0].includes("Grupo I") || rows[0].startsWith("Neutro|") || rows[0].startsWith("Cambio de estado") ? rows.shift().split("|") : [];
     const head=headers.length?"<thead><tr>"+headers.map(x=>"<th>"+x+"</th>").join("")+"</tr></thead>":"";

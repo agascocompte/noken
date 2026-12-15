@@ -1,5 +1,5 @@
-if (N5.level==="n4"){
-  const d=N5.data;
+{
+  const d=N5.catalog.n4;
   const adjectives=`
 感情
 嬉しい うれしい contento|悲しい かなしい triste|寂しい さびしい solitario|恥ずかしい はずかしい avergonzado|怖い こわい aterrador|恐ろしい おそろしい espantoso|懐かしい なつかしい nostálgico|楽しい たのしい divertido|苦しい くるしい angustioso|つまらない つまらない aburrido|眠い ねむい soñoliento|痛い いたい doloroso|心配 しんぱい preocupado|安心 あんしん tranquilo|残念 ざんねん lamentable|幸せ しあわせ feliz|不安 ふあん inquieto|嫌 いや desagradable

@@ -1,5 +1,5 @@
 // Diccionario, lectura, grupo y partícula del ejemplo, glosa, complemento.
-if (N5.level === "n4") {
+{
   const corpus = `
 26
 見る みる 2を observar 様子を
@@ -334,8 +334,9 @@ if (N5.level === "n4") {
     verbs.set(id,{kanji,kana,grupo,es,particula,ejemplo,masu,te,ta,nai,potencial,volitivo,condicional,pasiva,causativa,
       lecciones:[lesson], irregularEn:grupo===1 && masu.endsWith("います") && kana.endsWith("る")?["masu"]:[]});
   }
-  N5.data.verbs=[...verbs.values()];
-  for (const v of N5.data.verbs) {
+  N5.conjugate = forms;
+  N5.catalog.n4.verbs=[...verbs.values()];
+  for (const v of N5.catalog.n4.verbs) {
     if(["できる","見える","聞こえる","分かる","似る","亡くなる"].includes(v.kanji)) {
       v.potencial="—";
       v.pasiva="—";

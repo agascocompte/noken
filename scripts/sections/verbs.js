@@ -22,7 +22,7 @@
     const delFiltro = N5.data.verbs.filter(v => (!lesson || v.lecciones.includes(lesson)) &&
       (group === "all" || String(v.grupo) === group) && cuadra(v));
     const finales = N5.rankea(delFiltro, q,
-      v => [v.kana, v.kanji, v.masu, v.te, v.ta, v.nai], v => v.es);
+      N5.verbTerms, v => v.es);
 
     let rows = "", n = 0;
     for (const v of finales) {

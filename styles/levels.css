@@ -54,3 +54,12 @@
   #refGrid .refcard[data-group="N4"] .labelled td{display:grid;grid-template-columns:37% 1fr;gap:8px}
   .labelled td::before{content:attr(data-label);font-size:13px;color:var(--ink2);font-weight:400}
 }
+
+.gfilter{position:sticky;top:0;background:var(--card);display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);z-index:1}
+.gfilter button{background:var(--card);color:var(--ink2);border:1px solid var(--line);border-radius:20px;padding:6px 14px;cursor:pointer}
+.gfilter button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:currentColor;font-weight:600}
+.gitem{scroll-margin-top:54px}
+.gtags-level{float:right;display:flex;gap:4px;margin:2px 0 2px 8px}
+.gtags-level span{font:700 12px var(--font-ui);padding:3px 6px;border-radius:6px}
+.gtags-level .n5{background:#dcf4e7;color:#19543d}
+.gtags-level .n4{background:#dfebfc;color:#243f70}

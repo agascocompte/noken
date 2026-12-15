@@ -1,5 +1,5 @@
 // Cada ejemplo marca con llaves la parte que se practica. Una ficha por línea.
-if (N5.level === "n4") {
+{
   const syllabus = `
 26 Explicaciones y peticiones
 〜んですか|Pregunta por el contexto de algo que has observado. Con nombres y adjetivos な se usa なんですか.|駅[えき]へ行[い]く{んですか}。|¿Es que vas a la estación?
@@ -116,7 +116,7 @@ Verbos honoríficos|いらっしゃる sustituye a 行く、来る e いる. Par
 Verbos humildes|伺う expresa visitar o preguntar a alguien a quien se respeta. 拝見する significa ver y いただく sirve para recibir, comer o beber.|明日[あした]、研究室[けんきゅうしつ]に{伺[うかが]います}。|Mañana iré a su despacho.
 参ります・申します・おります|Al dirigirte formalmente al interlocutor puedes usar 参る para ir o venir, 申す para presentarte y おる para estar.|営業部[えいぎょうぶ]の森[もり]と{申[もう]します}。|Soy Mori, del departamento de ventas.
 `;
-  const d = N5.data;
+  const d = N5.catalog.n4;
   d.grammar = [];
   d.drills = [];
   for (const line of syllabus.trim().split("\n")) {

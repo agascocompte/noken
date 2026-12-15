@@ -1,5 +1,5 @@
 // Léxico de estudio. Escritura y lectura separadas por / cuando difieren.
-if(N5.level==="n4"){
+{
   const list = `
 26
 気分/きぶん estado de ánimo|運動会/うんどうかい jornada deportiva|盆踊り/ぼんおどり baile de Obon|フリーマーケット mercadillo|場所/ばしょ lugar|ボランティア voluntariado|財布/さいふ cartera|ごみ basura|国会議事堂/こっかいぎじどう edificio del Parlamento|平日/へいじつ día laborable|方言/ほうげん dialecto|今度/こんど próxima vez|ずいぶん considerablemente|直接/ちょくせつ directamente|いつでも en cualquier momento|どこでも en cualquier lugar|誰でも/だれでも cualquiera|何でも/なんでも cualquier cosa|こんな de este tipo|そんな de ese tipo|あんな de aquel tipo|燃えるごみ/もえるごみ residuos combustibles|置き場/おきば zona de depósito|横/よこ lado|瓶/びん botella|缶/かん lata|お湯/おゆ agua caliente|返事/へんじ respuesta|宇宙/うちゅう universo|地球/ちきゅう Tierra|月/つき luna|怖い/こわい aterrador
@@ -118,5 +118,5 @@ if(N5.level==="n4"){
       else entries.set(key,{kana,kanji,es,leccion,lecciones:[leccion]});
     }
   }
-  N5.data.vocab=[...entries.values()].sort((a,b)=>a.leccion-b.leccion);
+  N5.catalog.n4.vocab=[...entries.values()].sort((a,b)=>a.leccion-b.leccion);
 }
